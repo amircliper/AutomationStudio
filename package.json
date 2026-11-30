@@ -1,6 +1,6 @@
 {
   "name": "automation-studio",
-  "version": "0.15.8",
+  "version": "0.15.9",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@10.13.0",
@@ -53,7 +53,7 @@
     "tailwindcss": "4.1.8",
     "@tailwindcss/vite": "4.1.8",
     "@testing-library/react": "16.3.0",
-    "@testing-library/dom": "10.5.0",
+    "@testing-library/dom": "10.4.2",
     "jsdom": "26.1.0"
   }
 }

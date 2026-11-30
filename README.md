@@ -3,7 +3,7 @@
   <h1>Automation Studio</h1>
   <p><strong>Build visual workflows. Automate browser tasks. Control independent runs.</strong></p>
   <p>A local-first browser automation workspace for Google Chrome.</p>
-  <img src="docs/readme-assets/status.svg" alt="Version 0.15.8 · QA candidate · Feature freeze" width="550" />
+  <img src="docs/readme-assets/status.svg" alt="Version 0.15.9 · QA candidate" width="550" />
   <p>
     <a href="#quick-start">Quick Start</a> ·
     <a href="#workspace">Workspace</a> ·
@@ -14,7 +14,7 @@
 </div>
 
 > [!IMPORTANT]
-> **Source release 0.15.8 — QA candidate, not production-ready.** The product scope is frozen at 0.15.3. Only fixes to existing functionality, build/packaging defects, regression tests and real-environment validation are authorized. Do not add features, encryption, actions, permissions or speculative dependency upgrades. The source archive is not an installable Chrome extension.
+> **Version 0.15.9 — QA candidate, not production-ready.** The owner authorized one new action: typing into the field already focused on the selected tab, without an element selector. Other previously proposed scope remains frozen. Load the generated `.output/chrome-mv3` directory into Chrome; the source directory is not an extension.
 
 ## Overview
 
@@ -62,7 +62,7 @@ After the first successful install, commit the generated `pnpm-lock.yaml` and us
 
 ### 3. Load into Chrome
 
-Only after successful automated verification:
+For QA, use the generated and structurally verified build. Full release approval still requires the complete automated and manual acceptance gates.
 
 1. Open `chrome://extensions` and enable **Developer mode**.
 2. Select **Load unpacked** and choose `.output/chrome-mv3`.
@@ -163,6 +163,7 @@ The table below supersedes outdated feature-status statements in historical phas
 | Workflow engine | Declarative expressions, variables, conditions, switches, loops, functions, sub-workflows, delay and error policies | No arbitrary user scripts; signal wait has no production provider |
 | Recording | Smart/Exact modes, supported click/text/select/check/radio changes and top-level wheel-driven viewport snapshots | One explicitly selected tab; top-level same-origin capture; exact mode is not raw physical replay; navigation/stop may lose pending events |
 | Browser actions | DOM/CDP click, hover, type, navigation, scroll, wait, form state and extraction | Same-origin frame/open shadow support varies by mode; CDP coordinates are top-level; no server-side success guarantee |
+| Focused key typing | Sends key events for supplied text to the field already focused on the assigned tab, without a selector | Requires an editable focused field and an expected origin; up to 1,000 characters; Enter can submit a form |
 | Vision | Screenshot capture, crop, threshold, scales, search region, Smart Click, image checks and waits | Target template up to 192 × 192 pixels; visible viewport, ambiguity fails safely; real background capture unverified |
 | OCR | English read/check/wait, normalized substring matching and page-level confidence | Local Tesseract model not yet exercised; no coordinate-based text click or multilingual OCR |
 | Multi-tab execution | Per-tab ownership, queue, run once/count/duration/forever, iteration delay | One active operation per tab; max 50 targets per batch; shared browser cookies/session are not isolated |
@@ -307,7 +308,7 @@ No product backend, account or remote code service is required. The source inclu
   <img src="docs/readme-assets/qa-trend.svg" alt="Core regression tests grew from 311 in 0.15.3 to 322 in 0.15.8; 14 isolated Chromium scenarios passed in the last candidate. Production build is blocked." width="900" />
 </div>
 
-Recorded evidence for **0.15.8 / Phase 16E**:
+Historical evidence for **0.15.8 / Phase 16E**:
 
 | Gate | Result | Evidence |
 | :--- | :--- | :--- |
@@ -322,7 +323,7 @@ Recorded evidence for **0.15.8 / Phase 16E**:
 | Production build / actual artifact validation | ⏳ Blocked | [Verification JSON](docs/phase16e-verification.json) |
 | Installed-extension acceptance, UX, real soak | ⏳ Required | [Release acceptance](docs/RELEASE_ACCEPTANCE.md) |
 
-The last environment could not resolve `registry.npmjs.org`; OCR preparation failed because `tesseract.js-core` was not installed. No complete generated WXT artifact exists. The isolated Chromium results are actual component tests, not an installed-extension run. The stress test of 40 simulated runs × 20 iterations and six simulated hours is not a real browser soak or CPU/RAM benchmark.
+That environment could not resolve `registry.npmjs.org`; its OCR preparation failed because `tesseract.js-core` was not installed. For 0.15.9, dependencies installed, full TypeScript passed, WXT built, structural artifact validation passed, and 12 real Chrome 158 CDP smoke scenarios passed, including focused key typing and Smart Click. The ZIP was checked against the generated directory. The complete automated release pipeline and installed-extension acceptance have not run. The simulated stress test is not a real browser soak or CPU/RAM benchmark.
 
 ### Release gate
 
@@ -346,11 +347,11 @@ flowchart TD
     class J approval
 ```
 
-Current progress stops at OCR preparation in the full typecheck stage. CI is configured to run the same automated gate and upload evidence; this README does not claim a green GitHub Actions run.
+The 0.15.9 build and focused browser smoke test succeeded locally. The complete automated release pipeline, installed-extension acceptance, stress and soak gates remain open.
 
 ## Maintainer handoff
 
-**The next step is a real production build, not another feature phase.** The owner froze the product after 0.15.3; 0.15.4–0.15.8 contain stabilization and release-validation fixes only. Historical roadmap language does not authorize implementation of previously proposed or incomplete features.
+The owner froze the product after 0.15.3; 0.15.4–0.15.8 contain stabilization and release-validation fixes only. Version 0.15.9 contains the explicitly requested focused key typing action and build fixes. Historical roadmap language does not authorize other previously proposed features.
 
 ### Continuation rules (including Codex)
 
@@ -358,7 +359,7 @@ Current progress stops at OCR preparation in the full typecheck stage. CI is con
 2. Run `Build.cmd` or the equivalent release gate in a registry-enabled environment. Preserve the real failure evidence; do not disable checks to obtain a green status.
 3. Reproduce each defect within the frozen scope, make the smallest compatible correction and add a regression test when practical. Keep existing functionality, schema, persistence and documented behavior intact.
 4. Run automated checks again. If successful, load the actual generated MV3 artifact into a clean Chrome profile and execute the manual matrices, including OCR and long-duration/multi-tab behavior. Record versions, fixture steps, outcomes and sanitized evidence.
-5. Do not introduce features, encryption, additional permissions, unsupported automation modes, arbitrary JavaScript or speculative architecture/dependency changes. Do not remove accepted functionality to pass a build. Report an actual blocker when a fix requires a decision outside scope.
+5. Do not introduce further features, encryption, additional permissions, unsupported automation modes, arbitrary JavaScript or speculative architecture/dependency changes without owner authorization. Do not remove accepted functionality to pass a build. Report an actual blocker when a fix requires a decision outside scope.
 6. Do not label the release stable or production-ready until the required build and acceptance gates have genuinely passed and the owner approves it.
 
 ### Stabilization history
@@ -372,7 +373,7 @@ Current progress stops at OCR preparation in the full typecheck stage. CI is con
 | 0.15.7 | [16D](docs/PHASE_16D_REPORT.md) | Detect select/check/file replacement and unconfirmed effects | 318 |
 | **0.15.8** | [16E](docs/PHASE_16E_REPORT.md) | Verify direct HTML entry asset references | **322** |
 
-The 0.15.8 patch did not modify runtime source. The current handoff is documentation-only; no new runtime verification is claimed for the README update.
+Version 0.15.9 built locally and its focused typing action was exercised with CDP in Chrome 158. The full installed extension and manual acceptance remain unverified.
 
 ## Documentation
 
@@ -392,5 +393,5 @@ Reports and test logs from earlier phases are retained in `docs/` as historical 
 
 <div align="center">
   <strong>Automation Studio</strong><br />
-  <sub>Local-first browser automation · v0.15.8 · QA candidate · Feature freeze</sub>
+  <sub>Local-first browser automation · v0.15.9 · QA candidate</sub>
 </div>

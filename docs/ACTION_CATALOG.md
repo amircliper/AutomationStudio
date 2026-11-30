@@ -67,3 +67,7 @@ Raw XLSX worksheet import is available in constant expressions; XLSX result expo
 
 ## Phase 15D update
 Bounded portable file attachment and same-origin fetch (explicit result export), optional watcher rearm after confirmed absence, one pinned workflow shortcut, and viewport scroll recording/playback are implemented in source. See PHASE_15D_REPORT.md for constraints and unresolved real-browser validation.
+
+## Version 0.15.9 — focused key typing
+
+`browser.action` operation `typeFocused` takes an expected HTTP(S) origin and literal text of up to 1,000 characters. It sends CDP key events to the editable field already focused in the assigned tab; it does not search for an element or change focus. The same field and origin are checked before each character. Password, disabled and read-only controls are rejected. Enter may submit a form. Once a key event is dispatched, an unconfirmed outcome follows the existing no-replay rule.

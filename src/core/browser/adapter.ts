@@ -1,4 +1,5 @@
 import { pageScrollViewport } from './viewport.ts';
+import { activeTextElement,checkFocusedTextElement } from './focused.ts';
 import { pageFetchFile,parseFile } from './files.ts';
 import { containsOcrText,parseOcrResult,type OcrResult } from '../vision/ocr.ts';
 import { attachFailureImage } from '../monitoring/failure-image.ts';
@@ -48,7 +49,12 @@ export class CdpBrowserAdapter implements BrowserAdapter {
     if(request.operation==='waitImageAbsent')return result.status==='missing';
     if(request.operation!=='smartClick')return result.status!=='missing';
     if(result.status==='missing')throw new AppError('IMAGE_NOT_FOUND');if(result.status==='ambiguous')throw new AppError('IMAGE_AMBIGUOUS');
-    const m=result.match;if(width<=0||height<=0||Math.abs(width/height-view.w/view.h)>0.025)throw new AppError('UNSUPPORTED_TARGET');const xy={x:(m.x+m.width/2)*view.w/width,y:(m.y+m.height/2)*view.h/height};if(!Number.isFinite(xy.x)||!Number.isFinite(xy.y)||xy.x<0||xy.y<0||xy.x>=view.w||xy.y>=view.h)throw new AppError('UNSUPPORTED_TARGET');
+    // Screenshots include classic scrollbars, while CSS visual viewport dimensions exclude them.
+    const m=result.match;if(width<=0||height<=0)throw new AppError('UNSUPPORTED_TARGET');
+    const pixelsPerCss=Math.min(width/view.w,height/view.h);
+    const extraWidth=width/pixelsPerCss-view.w,extraHeight=height/pixelsPerCss-view.h;
+    if(!Number.isFinite(pixelsPerCss)||pixelsPerCss<=0||extraWidth>32||extraHeight>32)throw new AppError('UNSUPPORTED_TARGET');
+    const xy={x:(m.x+m.width/2)/pixelsPerCss,y:(m.y+m.height/2)/pixelsPerCss};if(!Number.isFinite(xy.x)||!Number.isFinite(xy.y)||xy.x<0||xy.y<0||xy.x>=view.w||xy.y>=view.h)throw new AppError('UNSUPPORTED_TARGET');
     checkSignal(signal);effectAttempted=true;await this.transport.send(tabId,'Input.dispatchMouseEvent',{type:'mousePressed',...xy,button:'left',buttons:1,clickCount:1});await this.transport.send(tabId,'Input.dispatchMouseEvent',{type:'mouseReleased',...xy,button:'left',buttons:0,clickCount:1});checkSignal(signal);return true;
    }
    if(typeof frame.id!=='string'||typeof frame.loaderId!=='string'||!frame.loaderId)throw new AppError('BROWSER_UNAVAILABLE');
@@ -57,6 +63,31 @@ export class CdpBrowserAdapter implements BrowserAdapter {
    // Reject before dispatch rather than applying the action to the newly loaded page.
    const bound=object(object((await send('Page.getFrameTree')).frameTree).frame);
    if(bound.id!==frame.id||bound.loaderId!==frame.loaderId||bound.url!==frame.url)throw new AppError('BROWSER_UNAVAILABLE');
+   if(request.operation==='typeFocused'){
+    if(new URL(frame.url).origin!==request.origin)throw new AppError('WRONG_ORIGIN');
+    const focus=await send('Runtime.callFunctionOn',{executionContextId:world.executionContextId,functionDeclaration:activeTextElement.toString(),returnByValue:false,userGesture:false});
+    const objectId=object(focus.result).objectId;
+    if(focus.exceptionDetails||typeof objectId!=='string')throw new AppError('UNSUPPORTED_TARGET');
+    const checkFocus=async()=>{
+     const response=await send('Runtime.callFunctionOn',{objectId,functionDeclaration:checkFocusedTextElement.toString(),arguments:[{value:request.origin}],returnByValue:true,userGesture:false});
+     if(response.exceptionDetails)throw new AppError('UNSUPPORTED_TARGET');
+     const status=object(response.result).value;
+     if(status==='origin')throw new AppError('WRONG_ORIGIN');
+     if(status!=='ok')throw new AppError('UNSUPPORTED_TARGET');
+    };
+    for(const character of request.text.replace(/\r\n?/g,'\n')){
+     await checkFocus();checkSignal(signal);
+     const enter=character==='\n';
+     const key=enter?'Enter':character;
+     const down={type:'keyDown',key,...(enter?{code:'Enter',windowsVirtualKeyCode:13,nativeVirtualKeyCode:13}:{}),text:enter?'\r':character,unmodifiedText:enter?'\r':character};
+     effectAttempted=true;
+     try{await send('Input.dispatchKeyEvent',down);}finally{await this.transport.send(tabId,'Input.dispatchKeyEvent',{type:'keyUp',key,...(enter?{code:'Enter',windowsVirtualKeyCode:13,nativeVirtualKeyCode:13}:{})}).catch(()=>{});}
+    }
+    await checkFocus();
+    const after=object(object((await send('Page.getFrameTree')).frameTree).frame);
+    if(after.id!==frame.id||after.loaderId!==frame.loaderId||after.url!==frame.url)throw new AppError('BROWSER_UNAVAILABLE');
+    return true;
+   }
    if(request.operation==='scrollViewport'){
     if(new URL(frame.url).origin!==request.origin)throw new AppError('WRONG_ORIGIN');effectAttempted=true;const response=await send('Runtime.callFunctionOn',{executionContextId:world.executionContextId,functionDeclaration:pageScrollViewport.toString(),arguments:[{value:{origin:request.origin,x:request.x,y:request.y}}],returnByValue:true,userGesture:false});if(response.exceptionDetails||object(response.result).value!==true)throw new AppError('UNSUPPORTED_TARGET');return true;
    }

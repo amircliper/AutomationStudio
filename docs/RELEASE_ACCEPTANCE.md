@@ -1,6 +1,6 @@
 # Release acceptance — required before stable v1.0.0
 
-Current source: **0.15.8 QA candidate — feature freeze**. The full-extension manual acceptance rows remain **NOT RUN**. Do not equate 15 phases addressed or green offline tests with a production release.
+Current source: **0.15.9 QA candidate**. The owner authorized the focused key typing action as an exception to the earlier feature freeze. The full-extension manual acceptance rows remain **NOT RUN**. Do not equate a successful build or focused browser smoke test with a production release.
 
 ## 1. Automated build gate
 
@@ -44,7 +44,7 @@ Record Chrome version, OS, extension version, time, fixture URL, steps, result, 
 
 ## 3. Feature closure and sign-off
 
-The owner explicitly froze the product at 0.15.3. Validate and correct only the capabilities actually implemented at that baseline, within their documented limits. Do not develop previously proposed or incomplete extensions of the scope (including encryption). Document supported limits, data protection, uncertain outcomes and restart behavior. Historical feature backlog statements below are not implementation requirements under the freeze. A successful build alone does not close these gates. A QA artifact is not a production or Web Store approval.
+The owner froze the product at 0.15.3 and later explicitly authorized focused key typing in 0.15.9. Validate the implemented capabilities within their documented limits. Do not develop other previously proposed or incomplete extensions of the scope (including encryption). Document supported limits, data protection, uncertain outcomes and restart behavior. Historical feature backlog statements below are not implementation requirements. A successful build alone does not close these gates. A QA artifact is not a production or Web Store approval.
 
 ## Phase 15 follow-up gates
 

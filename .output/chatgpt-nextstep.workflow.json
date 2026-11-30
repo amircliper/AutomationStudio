@@ -1,0 +1,152 @@
+{
+    "schemaVersion":  1,
+    "entryWorkflowId":  "392f8aca-9a7e-4571-8d71-0e9f7dc4a7a4",
+    "workflows":  [
+                      {
+                          "id":  "392f8aca-9a7e-4571-8d71-0e9f7dc4a7a4",
+                          "name":  "NEXTSTEPFLOW - ChatGPT",
+                          "parameters":  [
+
+                                         ],
+                          "steps":  [
+                                        {
+                                            "id":  "312c3033-1580-4818-9e37-d1107279eb97",
+                                            "enabled":  true,
+                                            "options":  {
+                                                            "timeoutMs":  null,
+                                                            "checkIntervalMs":  1000,
+                                                            "delayAfterMs":  0
+                                                        },
+                                            "name":  "WAIT FOR RESPONSE TO FINISH",
+                                            "kind":  "browser.action",
+                                            "input":  {
+                                                          "operation":  "waitElement",
+                                                          "target":  {
+                                                                         "origin":  "https://chatgpt.com",
+                                                                         "css":  "button[data-composer-voice-start=\"true\"]",
+                                                                         "alternatives":  [
+                                                                                              "button[aria-label=\"Start Voice\"]"
+                                                                                          ],
+                                                                         "frames":  [
+
+                                                                                    ],
+                                                                         "shadow":  [
+
+                                                                                    ]
+                                                                     }
+                                                      }
+                                        },
+                                        {
+                                            "id":  "b3482ef4-5ec2-4299-a582-ce6361d77fcd",
+                                            "enabled":  true,
+                                            "options":  {
+                                                            "timeoutMs":  10000,
+                                                            "checkIntervalMs":  1000,
+                                                            "delayAfterMs":  0
+                                                        },
+                                            "name":  "FOCUS CHATGPT COMPOSER",
+                                            "kind":  "browser.action",
+                                            "input":  {
+                                                          "operation":  "click",
+                                                          "target":  {
+                                                                         "origin":  "https://chatgpt.com",
+                                                                         "css":  "div[contenteditable=\"true\"][data-composer]",
+                                                                         "alternatives":  [
+                                                                                              "div[contenteditable=\"true\"][aria-label=\"Ask ChatGPT\"]"
+                                                                                          ],
+                                                                         "frames":  [
+
+                                                                                    ],
+                                                                         "shadow":  [
+
+                                                                                    ]
+                                                                     },
+                                                          "mode":  "cdp"
+                                                      }
+                                        },
+                                        {
+                                            "id":  "85ac291a-98b5-4013-ae68-6b7620ed9444",
+                                            "enabled":  true,
+                                            "options":  {
+                                                            "timeoutMs":  null,
+                                                            "checkIntervalMs":  1000,
+                                                            "delayAfterMs":  0
+                                                        },
+                                            "name":  "TYPE NEXT STEP",
+                                            "kind":  "browser.action",
+                                            "input":  {
+                                                          "operation":  "typeFocused",
+                                                          "origin":  "https://chatgpt.com",
+                                                          "text":  "باریکلا ادامه بده"
+                                                      }
+                                        },
+                                        {
+                                            "id":  "b54ddfec-16ae-493e-b1d7-5eab28a7d468",
+                                            "enabled":  true,
+                                            "options":  {
+                                                            "timeoutMs":  10000,
+                                                            "checkIntervalMs":  250,
+                                                            "delayAfterMs":  0
+                                                        },
+                                            "name":  "WAIT FOR SEND BUTTON",
+                                            "kind":  "browser.action",
+                                            "input":  {
+                                                          "operation":  "waitElement",
+                                                          "target":  {
+                                                                         "origin":  "https://chatgpt.com",
+                                                                         "css":  "button[data-testid=\"send-button\"]",
+                                                                         "alternatives":  [
+                                                                                              "button[aria-label=\"Send prompt\"]",
+                                                                                              "button[aria-label=\"Send message\"]",
+                                                                                              "button[aria-label=\"Send\"]"
+                                                                                          ],
+                                                                         "frames":  [
+
+                                                                                    ],
+                                                                         "shadow":  [
+
+                                                                                    ]
+                                                                     }
+                                                      }
+                                        },
+                                        {
+                                            "id":  "2a052086-be07-4b71-ad62-d460abed9ea6",
+                                            "enabled":  true,
+                                            "options":  {
+                                                            "timeoutMs":  10000,
+                                                            "checkIntervalMs":  250,
+                                                            "delayAfterMs":  0
+                                                        },
+                                            "name":  "SEND BUTTON",
+                                            "kind":  "browser.action",
+                                            "input":  {
+                                                          "operation":  "click",
+                                                          "target":  {
+                                                                         "origin":  "https://chatgpt.com",
+                                                                         "css":  "button[data-testid=\"send-button\"]",
+                                                                         "alternatives":  [
+                                                                                              "button[aria-label=\"Send prompt\"]",
+                                                                                              "button[aria-label=\"Send message\"]",
+                                                                                              "button[aria-label=\"Send\"]"
+                                                                                          ],
+                                                                         "frames":  [
+
+                                                                                    ],
+                                                                         "shadow":  [
+
+                                                                                    ]
+                                                                     },
+                                                          "mode":  "dom"
+                                                      }
+                                        }
+                                    ],
+                          "revision":  16,
+                          "functions":  [
+
+                                        ],
+                          "onError":  {
+                                          "mode":  "pause"
+                                      }
+                      }
+                  ]
+}
