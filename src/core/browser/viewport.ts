@@ -1,0 +1,5 @@
+import { fields, invalid, text } from '../workflow/data.ts';
+export interface ViewportPosition {origin:string;x:number;y:number}
+export function parseViewport(raw:unknown):ViewportPosition {const v=fields(raw,['origin','x','y']);let origin:string;try{const u=new URL(text(v.origin,4096));if(!['http:','https:'].includes(u.protocol)||u.username||u.password||u.href!==`${u.origin}/`)return invalid();origin=u.origin;}catch{return invalid();}const coord=(x:unknown)=>{if(typeof x!=='number'||!Number.isSafeInteger(x)||Math.abs(x)>10000000)return invalid();return x;};return {origin,x:coord(v.x),y:coord(v.y)};}
+// Bundled static function called in the target top-level isolated world.
+export function pageScrollViewport(position:ViewportPosition):boolean {if(location.origin!==position.origin||window!==window.top)return false;if(!Number.isSafeInteger(position.x)||!Number.isSafeInteger(position.y)||Math.abs(position.x)>10000000||Math.abs(position.y)>10000000)return false;window.scrollTo({left:position.x,top:position.y,behavior:'instant'});return Math.abs(window.scrollX-position.x)<=1&&Math.abs(window.scrollY-position.y)<=1;}

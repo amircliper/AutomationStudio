@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": [
+      "ES2022",
+      "DOM"
+    ],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": [
+    "src/core/**/*.ts",
+    "src/shared/messaging/protocol.ts",
+    "src/orchestration/foundation/**/*.ts",
+    "src/persistence/contracts.ts",
+    "src/features/workspace/navigation.ts"
+  ]
+}

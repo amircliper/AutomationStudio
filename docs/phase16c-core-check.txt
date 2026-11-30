@@ -1,0 +1,4 @@
+
+> automation-studio@0.15.6 check:core
+> tsc -p tsconfig.core.json
+

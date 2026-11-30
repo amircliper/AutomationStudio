@@ -1,0 +1,13 @@
+
+> automation-studio@0.15.4 test:browser:isolated
+> node --experimental-transform-types --disable-warning=ExperimentalWarning tests/browser/adapter-smoke.mjs --isolated
+
+Real browser: Chrome/144.0.7559.96
+PASS real isolated-world DOM click and text entry
+PASS real DOM select and checkbox idempotence
+PASS real FileList/DataTransfer binary attachment
+PASS real DOM text, attribute, table and ambiguity
+PASS real open-shadow DOM click
+PASS real browser XML parser — XLSX named sheets and sparse values
+PASS real screenshot decode via browser OffscreenCanvas
+7 isolated real-browser scenarios passed (not a full extension or HTTP/CDP adapter test)

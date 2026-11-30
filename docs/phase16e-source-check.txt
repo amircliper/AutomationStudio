@@ -1,0 +1,7 @@
+
+> automation-studio@0.15.8 check:source
+> node scripts/check-source.mjs
+
+Syntax/transpile and relative import existence: 93 TypeScript files passed (not full typecheck).
+
+

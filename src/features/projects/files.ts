@@ -1,0 +1,5 @@
+import { exportPackage, importPackage, MAX_ARCHIVE, type PortableProject } from '../../core/projects/package.ts';
+import { AppError } from '../../core/errors/app-error.ts';
+export function downloadBytes(bytes:Uint8Array,name:string){const url=URL.createObjectURL(new Blob([new Uint8Array(bytes).buffer],{type:'application/zip'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
+export async function downloadPackage(projects:PortableProject[],kind:'flow'|'backup'){const bytes=await exportPackage(projects,kind);const name=kind==='backup'?`workspace-${new Date().toISOString().slice(0,10)}.flowbackup`:(projects[0]?.bundle.workflows.find(w=>w.id===projects[0]?.bundle.entryWorkflowId)?.name??'workflow').replace(/[^a-zA-Z0-9._-]/g,'-').slice(0,80)||'workflow';downloadBytes(bytes,kind==='flow'?`${name}.flow`:name);}
+export async function readPackage(file:File){if(file.size>MAX_ARCHIVE)throw new AppError('INVALID_PROJECT_PACKAGE');return importPackage(new Uint8Array(await file.arrayBuffer()));}

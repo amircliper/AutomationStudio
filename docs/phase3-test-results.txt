@@ -1,0 +1,288 @@
+Strict core check: PASS (TypeScript 5.8.3)
+Syntax/transpile and relative import existence: 31 TypeScript files passed (not full typecheck).
+
+TAP version 13
+# Subtest: settings accept configurable positive integer limits without a fixed product cap
+ok 1 - settings accept configurable positive integer limits without a fixed product cap
+  ---
+  duration_ms: 0.838234
+  type: 'test'
+  ...
+# Subtest: settings reject invalid numbers, theme, unknown fields and incomplete input
+ok 2 - settings reject invalid numbers, theme, unknown fields and incomplete input
+  ---
+  duration_ms: 1.317276
+  type: 'test'
+  ...
+# Subtest: unknown exception is redacted
+ok 3 - unknown exception is redacted
+  ---
+  duration_ms: 0.555147
+  type: 'test'
+  ...
+# Subtest: strict protocol rejects invalid commands and extra fields
+ok 4 - strict protocol rejects invalid commands and extra fields
+  ---
+  duration_ms: 0.274313
+  type: 'test'
+  ...
+# Subtest: sender authorization requires exact extension ID and page URL
+ok 5 - sender authorization requires exact extension ID and page URL
+  ---
+  duration_ms: 0.160261
+  type: 'test'
+  ...
+# Subtest: health reports foundation only, not a working engine
+ok 6 - health reports foundation only, not a working engine
+  ---
+  duration_ms: 0.397519
+  type: 'test'
+  ...
+# Subtest: save and read settings via typed protocol, logs contain only structured metadata
+ok 7 - save and read settings via typed protocol, logs contain only structured metadata
+  ---
+  duration_ms: 0.388385
+  type: 'test'
+  ...
+# Subtest: invalid settings do not mutate repository or log input
+ok 8 - invalid settings do not mutate repository or log input
+  ---
+  duration_ms: 0.230909
+  type: 'test'
+  ...
+# Subtest: store errors map to safe error and never expose raw exception
+ok 9 - store errors map to safe error and never expose raw exception
+  ---
+  duration_ms: 0.344459
+  type: 'test'
+  ...
+# Subtest: client rejects stale IDs, malformed errors, and invalid payload types
+ok 10 - client rejects stale IDs, malformed errors, and invalid payload types
+  ---
+  duration_ms: 0.416047
+  type: 'test'
+  ...
+# Subtest: canonical registry has unique identifiers and 15 pure logic actions
+ok 11 - canonical registry has unique identifiers and 15 pure logic actions
+  ---
+  duration_ms: 1.646252
+  type: 'test'
+  ...
+# Subtest: normalizes defaults and is round-trip stable
+ok 12 - normalizes defaults and is round-trip stable
+  ---
+  duration_ms: 1.96291
+  type: 'test'
+  ...
+# Subtest: rejects unknown schema, action, extra keys, invalid options and missing inputs
+ok 13 - rejects unknown schema, action, extra keys, invalid options and missing inputs
+  ---
+  duration_ms: 1.452059
+  type: 'test'
+  ...
+# Subtest: rejects duplicates, missing entry, unsupported expressions and invalid references
+ok 14 - rejects duplicates, missing entry, unsupported expressions and invalid references
+  ---
+  duration_ms: 0.699805
+  type: 'test'
+  ...
+# Subtest: rejects prototype keys, cyclic objects, accessors, non-finite numbers and sparse arrays
+ok 15 - rejects prototype keys, cyclic objects, accessors, non-finite numbers and sparse arrays
+  ---
+  duration_ms: 1.886103
+  type: 'test'
+  ...
+# Subtest: strict arithmetic, strings, short-circuit and structural equality
+ok 16 - strict arithmetic, strings, short-circuit and structural equality
+  ---
+  duration_ms: 1.653263
+  type: 'test'
+  ...
+# Subtest: arrays, object reads and no inherited-property access
+ok 17 - arrays, object reads and no inherited-property access
+  ---
+  duration_ms: 0.741548
+  type: 'test'
+  ...
+# Subtest: type errors, division by zero, and missing variables use safe error codes
+ok 18 - type errors, division by zero, and missing variables use safe error codes
+  ---
+  duration_ms: 0.682118
+  type: 'test'
+  ...
+# Subtest: if, nested else-if and disabled action
+ok 19 - if, nested else-if and disabled action
+  ---
+  duration_ms: 0.691633
+  type: 'test'
+  ...
+# Subtest: switch picks first matching case only and executes default if no match
+ok 20 - switch picks first matching case only and executes default if no match
+  ---
+  duration_ms: 1.110814
+  type: 'test'
+  ...
+# Subtest: repeat, while, nested break and continue
+ok 21 - repeat, while, nested break and continue
+  ---
+  duration_ms: 1.244787
+  type: 'test'
+  ...
+# Subtest: zero-repeat and false while never run body; negative repeat fails
+ok 22 - zero-repeat and false while never run body; negative repeat fails
+  ---
+  duration_ms: 0.675548
+  type: 'test'
+  ...
+# Subtest: for range supports descending, ascending and exclusive bounds
+ok 23 - for range supports descending, ascending and exclusive bounds
+  ---
+  duration_ms: 1.294021
+  type: 'test'
+  ...
+# Subtest: forEach iterates a snapshot even when source variable changes
+ok 24 - forEach iterates a snapshot even when source variable changes
+  ---
+  duration_ms: 0.819976
+  type: 'test'
+  ...
+# Subtest: break/continue are rejected outside a lexical loop and cannot cross a function boundary
+ok 25 - break/continue are rejected outside a lexical loop and cannot cross a function boundary
+  ---
+  duration_ms: 0.527766
+  type: 'test'
+  ...
+# Subtest: functions take explicit parameters, return early, isolate variables and default return to null
+ok 26 - functions take explicit parameters, return early, isolate variables and default return to null
+  ---
+  duration_ms: 0.983102
+  type: 'test'
+  ...
+# Subtest: sub-workflow pins bundled version and uses its own functions and scope
+ok 27 - sub-workflow pins bundled version and uses its own functions and scope
+  ---
+  duration_ms: 0.76928
+  type: 'test'
+  ...
+# Subtest: recursive function stops at configurable depth, not stack overflow
+ok 28 - recursive function stops at configurable depth, not stack overflow
+  ---
+  duration_ms: 0.582758
+  type: 'test'
+  ...
+# Subtest: unbounded while yields between transitions and can be cancelled without blocking another interpreter
+ok 29 - unbounded while yields between transitions and can be cancelled without blocking another interpreter
+  ---
+  duration_ms: 0.651121
+  type: 'test'
+  ...
+# Subtest: transition safety limit guards against runaway logic
+ok 30 - transition safety limit guards against runaway logic
+  ---
+  duration_ms: 0.441866
+  type: 'test'
+  ...
+# Subtest: run inputs and snapshots are independent, detached and not shared with workflow source
+ok 31 - run inputs and snapshots are independent, detached and not shared with workflow source
+  ---
+  duration_ms: 0.914038
+  type: 'test'
+  ...
+# Subtest: step policy overrides workflow policy; timing metadata stays declarative in phase 3
+ok 32 - step policy overrides workflow policy; timing metadata stays declarative in phase 3
+  ---
+  duration_ms: 0.791644
+  type: 'test'
+  ...
+# Subtest: error branches are validated even though scheduling them is deferred
+ok 33 - error branches are validated even though scheduling them is deferred
+  ---
+  duration_ms: 0.425171
+  type: 'test'
+  ...
+# Subtest: stop is terminal, return bypasses remaining steps, and snapshots stay detached
+ok 34 - stop is terminal, return bypasses remaining steps, and snapshots stay detached
+  ---
+  duration_ms: 0.602779
+  type: 'test'
+  ...
+# Subtest: range near safe integer boundary terminates without an overflow increment
+ok 35 - range near safe integer boundary terminates without an overflow increment
+  ---
+  duration_ms: 1.788526
+  type: 'test'
+  ...
+# Subtest: invalid depth and unknown policy are rejected before execution
+ok 36 - invalid depth and unknown policy are rejected before execution
+  ---
+  duration_ms: 0.513955
+  type: 'test'
+  ...
+# Subtest: explicit workflow-scoped variables are shared with functions but not with sub-workflows or other runs
+ok 37 - explicit workflow-scoped variables are shared with functions but not with sub-workflows or other runs
+  ---
+  duration_ms: 0.862311
+  type: 'test'
+  ...
+# Subtest: all seven sections have unique IDs and labels
+ok 38 - all seven sections have unique IDs and labels
+  ---
+  duration_ms: 1.323185
+  type: 'test'
+  ...
+# Subtest: command palette handles case, spacing, and multiword queries
+ok 39 - command palette handles case, spacing, and multiword queries
+  ---
+  duration_ms: 9.37222
+  type: 'test'
+  ...
+# Subtest: empty search shows all sections and unknown search returns none
+ok 40 - empty search shows all sections and unknown search returns none
+  ---
+  duration_ms: 0.336607
+  type: 'test'
+  ...
+# Subtest: side panel sender remains exact and does not authorize websites or arbitrary pages
+ok 41 - side panel sender remains exact and does not authorize websites or arbitrary pages
+  ---
+  duration_ms: 0.318801
+  type: 'test'
+  ...
+# Subtest: health decoder rejects stale phase data or invented engine availability
+ok 42 - health decoder rejects stale phase data or invented engine availability
+  ---
+  duration_ms: 0.762008
+  type: 'test'
+  ...
+1..42
+# tests 42
+# suites 0
+# pass 42
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 330.594693
+
+initialize: logic.set
+loop: logic.forEach
+filter: logic.if
+double-item: logic.callFunction
+fn-return: logic.return
+add-item: logic.set
+filter: logic.if
+filter: logic.if
+double-item: logic.callFunction
+fn-return: logic.return
+add-item: logic.set
+filter: logic.if
+double-item: logic.callFunction
+fn-return: logic.return
+add-item: logic.set
+result: logic.return
+{
+  "status": "completed",
+  "result": 16,
+  "transitions": 29
+}
+Full WXT build / browser tests: PENDING

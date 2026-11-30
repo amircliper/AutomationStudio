@@ -1,0 +1,20 @@
+# Phase 15C — Local OCR source integration (0.15.2)
+
+## Baseline
+Cumulative patch on the delivered 0.15.1 QA Preview ZIP. The previous lab, reports and workflow/project schemas are retained. The stable release is not approved.
+
+## Implemented source
+- Three read-only browser actions: `readOcr` returns `{text, confidence}`; `checkOcrText` stores a Boolean for use with the existing If/Else builder; `waitOcrText` polls until a match or a configured timeout. All are in the existing Action Catalog/Inspector, no custom code execution.
+- OCR reads the target tab's visible pixels via CDP. HTTP(S) origin is explicit. Document identity (frame, loader and URL) is checked before and after the OCR operation. Wrong-origin or changed-document results fail closed; no input is dispatched. Results are scoped and checkpointed using the existing interpreter. OCR text may contain sensitive page information and is stored unencrypted in execution checkpoints/variables when the read action is used. It is not automatically logged or sent to external services.
+- Text matching is substring matching after NFKC and whitespace normalization, with optional case sensitivity and a minimum **page-level** confidence threshold. Confidence is not a calibrated probability or per-word confidence. No text bounding boxes or click-by-text yet.
+- Tesseract.js 6.0.1, tesseract.js-core 6.0.0, @tesseract.js-data/eng 1.0.0 are pinned. The build-time preparation script copies worker/core WASM/language assets from installed packages into the extension. All runtime paths are explicit extension-local paths, blob workers disabled and persistent OCR model cache disabled. WASM is enabled with the specific MV3 CSP token, not arbitrary eval. No additional Chrome permission or host grant. The release artifact checker requires local worker, model and core entry files and the WASM CSP token. Dependencies are not vendored in the source ZIP and must be installed before build.
+- Offscreen host processes up to two concurrent OCR tasks, sharing an overall cap of eight with image matching. Each OCR operation is limited to 8.5 million pixels / 48 million base64 characters; results to 100,000 characters. Individual OCR call budget is 55 seconds at host, 60 seconds at scheduler (or remaining step timeout, if shorter). Default new OCR read/check step timeout is 90 seconds; wait defaults to no step timeout and 3-second interval. A missing match is not an error and does not occupy a worker between checks. A failed OCR invocation follows error policy, including resource-budget exhaustion. OCR worker is initialized per request; startup latency and resource consumption have not been profiled. Cancellation terminates initialized workers; initialization that never settles may occupy a host slot until extension/host restart. The screenshot and recognition output are best effort, not a guarantee of matching all UI states.
+
+## Verification
+- Strict core TypeScript: passed.
+- Core tests: 292/292 passed, 11 added (10 OCR contract/adapter/scheduler tests and one artifact gate test); see phase15c-test-results.txt. The OCR provider is mocked, not an actual recognition model in these tests.
+- Syntax/transpile and relative imports: 88 TypeScript files passed using installed TypeScript; not a full React/WXT typecheck.
+- npm registry DNS is unavailable. The OCR asset preparation was actually attempted and failed because the packages are not installed. No OCR model execution, browser worker integration, production build or actual browser acceptance is claimed. Run the new manual matrix after dependency installation.
+
+## Outstanding scope
+- OCR Find Text coordinate targeting, multilingual OCR and accuracy/performance validation are not delivered. Basic English read/check/wait is implemented in source only. Generic file upload/download, arbitrary watcher branches/rearming, per-workflow shortcuts, complete Exact Recording and performance tuning remain open. No schema migration or permission expansion. Earlier browser/React/Dexie and real-environment gates remain open.

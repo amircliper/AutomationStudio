@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { parseShortcut, resolveShortcut, shortcutProject } from '../../src/core/control/shortcut.ts';
+import { DEFAULT_SETTINGS, parseSettings } from '../../src/core/settings/settings.ts';
+import { parseWorkflowBundle } from '../../src/core/workflow/validation.ts';
+import { describeTab } from '../../src/core/control/model.ts';
+import { parseRequest, parseResponse } from '../../src/shared/messaging/protocol.ts';
+const config={projectId:'project1',expectedVersion:4,origin:'https://test.example'};
+const project={id:'project1',version:4,updatedAt:1000,bundle:parseWorkflowBundle({schemaVersion:1,entryWorkflowId:'main',workflows:[{id:'main',name:'Main',revision:4,parameters:[],steps:[{id:'return',kind:'logic.return',input:{}}]}]})};
+const tab=describeTab({id:12,windowId:1,active:true,incognito:false,discarded:false,url:'https://test.example/orders'});
+test('shortcut settings preserve backwards compatibility and round-trip typed messages',()=>{assert.deepEqual(parseSettings(DEFAULT_SETTINGS),DEFAULT_SETTINGS);const settings={...DEFAULT_SETTINGS,shortcut:config};assert.deepEqual(parseSettings(settings),settings);const req=parseRequest({version:1,id:'r',command:'settings.save',payload:settings});assert.deepEqual(req.payload,settings);assert.deepEqual(parseResponse('settings.get','r',{version:1,id:'r',ok:true,data:settings}),settings);});
+test('shortcut accepts only a pinned project revision and an HTTP(S) origin',()=>{assert.deepEqual(parseShortcut(config),config);assert.equal(parseShortcut({...config,origin:'https://TEST.example/'}).origin,config.origin);for(const v of [{...config,expectedVersion:0},{...config,origin:'https://test.example/path'},{...config,origin:'https://test.example/?token=x'},{...config,origin:'https://a:b@test.example'},{...config,origin:'file:///tmp/'},{...config,tabId:12}])assert.throws(()=>parseSettings({...DEFAULT_SETTINGS,shortcut:v}),{code:'INVALID_REQUEST'});});
+test('shortcut refuses stale projects, required parameters, different origins and unavailable or inactive tabs',()=>{assert.equal(resolveShortcut(config,[project],tab),project);assert.throws(()=>resolveShortcut(config,[],tab),{code:'PROJECT_CONFLICT'});assert.throws(()=>resolveShortcut(config,[{...project,version:5}],tab),{code:'PROJECT_CONFLICT'});const required=structuredClone(project);required.bundle.workflows[0].parameters=['value'];assert.equal(shortcutProject(required),false);assert.throws(()=>resolveShortcut(config,[required],tab),{code:'INVALID_REQUEST'});for(const t of [null,{...tab,origin:'https://other.example'},{...tab,eligible:false},{...tab,active:false}])assert.throws(()=>resolveShortcut(config,[project],t),{code:'UNSUPPORTED_TARGET'});});

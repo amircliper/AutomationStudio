@@ -1,0 +1,7 @@
+# Phase 3 delivery report — 0.3.0
+
+Implemented versioned declarative workflow bundles, 15 registered logical actions, expression evaluation, strict structural validation, explicit local/workflow scopes, nested loops/conditions, function and bundled sub-workflow calls, and a cooperative explicit-stack interpreter. Central error codes are reused. Existing UI version/health updated; browser playback remains unavailable and the previous lab is untouched. No new package, manifest permission, database or API/messaging execution route was introduced.
+
+Verification in this environment: strict core typecheck passed with TypeScript 5.8.3; 42/42 Node tests passed (15 inherited, 27 new); source syntax/relative import check passed; demo result 16 in 29 transitions. No browser APIs were exercised. DNS lookup for npm registry returned no address; dependencies and full WXT build, React UI and IndexedDB integration tests remain unverified. Phase 0 Chrome real-tab tests remain open. No lockfile fabricated.
+
+Phase 3 is a logic interpreter, not a complete scheduler. Timing/policy fields are validated but not executed; failures terminate the interpreter and expose the requested policy. Diagnostic snapshots are not durable checkpoints. No actual wait, retry, pause/resume, browser dispatch, import UI or asset persistence yet. Phase 4 will implement scheduling, fault continuation and checkpoint persistence. Import budgets and transition/call safety defaults were engineering decisions; see specification. No production deployment until validation gates close.

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "entryWorkflowId": "calculate-total",
+  "workflows": [
+    {
+      "id": "calculate-total",
+      "name": "Calculate total",
+      "revision": 1,
+      "parameters": ["items"],
+      "functions": [
+        {
+          "id": "double",
+          "name": "Double a number",
+          "parameters": ["number"],
+          "steps": [
+            {"id":"fn-return","kind":"logic.return","input":{"value":{"kind":"binary","operator":"multiply","left":{"kind":"variable","name":"number"},"right":{"kind":"literal","value":2}}}}
+          ]
+        }
+      ],
+      "steps": [
+        {"id":"initialize","kind":"logic.set","input":{"name":"total","value":{"kind":"literal","value":0}}},
+        {"id":"loop","kind":"logic.forEach","input":{"variable":"item","items":{"kind":"variable","name":"items"},"steps":[
+          {"id":"filter","kind":"logic.if","input":{"condition":{"kind":"binary","operator":"gt","left":{"kind":"variable","name":"item"},"right":{"kind":"literal","value":0}},"then":[
+            {"id":"double-item","kind":"logic.callFunction","input":{"functionId":"double","args":{"number":{"kind":"variable","name":"item"}},"result":"doubled"}},
+            {"id":"add-item","kind":"logic.set","input":{"name":"total","value":{"kind":"binary","operator":"add","left":{"kind":"variable","name":"total"},"right":{"kind":"variable","name":"doubled"}}}}
+          ]}}
+        ]}},
+        {"id":"result","kind":"logic.return","input":{"value":{"kind":"variable","name":"total"}}}
+      ]
+    }
+  ]
+}

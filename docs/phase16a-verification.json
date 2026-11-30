@@ -1,0 +1,47 @@
+{
+  "version": "0.15.4",
+  "startedAt": "2026-11-30T17:59:59.145Z",
+  "node": "v22.16.0",
+  "platform": "linux",
+  "automated": "failed",
+  "manual": "required",
+  "stableReleaseApproved": false,
+  "steps": [
+    {
+      "name": "check:core",
+      "status": "passed",
+      "detail": "check-core.log; exit=0"
+    },
+    {
+      "name": "check:source",
+      "status": "passed",
+      "detail": "check-source.log; exit=0"
+    },
+    {
+      "name": "test:core",
+      "status": "passed",
+      "detail": "test-core.log; exit=0"
+    },
+    {
+      "name": "typecheck",
+      "status": "failed",
+      "detail": "typecheck.log; exit=1"
+    },
+    {
+      "name": "test",
+      "status": "blocked",
+      "detail": "An earlier automated gate failed"
+    },
+    {
+      "name": "build",
+      "status": "blocked",
+      "detail": "An earlier automated gate failed"
+    },
+    {
+      "name": "artifact",
+      "status": "blocked",
+      "detail": "Build not verified"
+    }
+  ],
+  "finishedAt": "2026-11-30T18:00:11.151Z"
+}

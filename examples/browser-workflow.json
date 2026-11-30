@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "entryWorkflowId": "lab",
+  "workflows": [
+    {
+      "id": "lab",
+      "name": "Browser lab",
+      "revision": 1,
+      "parameters": [],
+      "steps": [
+        {
+          "id": "wait",
+          "kind": "browser.action",
+          "input": {
+            "operation": "waitElement",
+            "target": {
+              "origin": "http://127.0.0.1:8766",
+              "css": "#input"
+            }
+          },
+          "options": {
+            "timeoutMs": 30000,
+            "checkIntervalMs": 500,
+            "delayAfterMs": 100
+          }
+        },
+        {
+          "id": "type",
+          "kind": "browser.action",
+          "input": {
+            "operation": "type",
+            "target": {
+              "origin": "http://127.0.0.1:8766",
+              "css": "#input"
+            },
+            "text": "Automation Studio",
+            "mode": "dom"
+          },
+          "options": {
+            "timeoutMs": 30000,
+            "checkIntervalMs": 500,
+            "delayAfterMs": 100
+          }
+        },
+        {
+          "id": "click",
+          "kind": "browser.action",
+          "input": {
+            "operation": "click",
+            "target": {
+              "origin": "http://127.0.0.1:8766",
+              "css": "#count"
+            },
+            "mode": "cdp"
+          },
+          "options": {
+            "timeoutMs": 30000,
+            "checkIntervalMs": 500,
+            "delayAfterMs": 100
+          }
+        },
+        {
+          "id": "shadow",
+          "kind": "browser.action",
+          "input": {
+            "operation": "click",
+            "target": {
+              "origin": "http://127.0.0.1:8766",
+              "css": "#shadowButton",
+              "shadow": [
+                "#shadow"
+              ]
+            },
+            "mode": "dom"
+          },
+          "options": {
+            "timeoutMs": 30000,
+            "checkIntervalMs": 500,
+            "delayAfterMs": 100
+          }
+        },
+        {
+          "id": "frame",
+          "kind": "browser.action",
+          "input": {
+            "operation": "click",
+            "target": {
+              "origin": "http://127.0.0.1:8766",
+              "css": "#frameButton",
+              "frames": [
+                "#frame"
+              ]
+            },
+            "mode": "dom"
+          },
+          "options": {
+            "timeoutMs": 30000,
+            "checkIntervalMs": 500,
+            "delayAfterMs": 100
+          }
+        },
+        {
+          "id": "reveal",
+          "kind": "browser.action",
+          "input": {
+            "operation": "click",
+            "target": {
+              "origin": "http://127.0.0.1:8766",
+              "css": "#later"
+            },
+            "mode": "dom"
+          },
+          "options": {
+            "timeoutMs": 30000,
+            "checkIntervalMs": 500,
+            "delayAfterMs": 100
+          }
+        },
+        {
+          "id": "waitDelayed",
+          "kind": "browser.action",
+          "input": {
+            "operation": "waitElement",
+            "target": {
+              "origin": "http://127.0.0.1:8766",
+              "css": "#delayed"
+            }
+          },
+          "options": {
+            "timeoutMs": null,
+            "checkIntervalMs": 500,
+            "delayAfterMs": 100
+          }
+        },
+        {
+          "id": "delayed",
+          "kind": "browser.action",
+          "input": {
+            "operation": "click",
+            "target": {
+              "origin": "http://127.0.0.1:8766",
+              "css": "#delayed"
+            },
+            "mode": "dom"
+          },
+          "options": {
+            "timeoutMs": 30000,
+            "checkIntervalMs": 500,
+            "delayAfterMs": 100
+          }
+        },
+        {
+          "id": "scroll",
+          "kind": "browser.action",
+          "input": {
+            "operation": "scroll",
+            "target": {
+              "origin": "http://127.0.0.1:8766",
+              "css": "#below"
+            }
+          },
+          "options": {
+            "timeoutMs": 30000,
+            "checkIntervalMs": 500,
+            "delayAfterMs": 100
+          }
+        }
+      ],
+      "onError": {
+        "mode": "stop"
+      }
+    }
+  ]
+}

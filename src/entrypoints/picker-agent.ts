@@ -1,0 +1,16 @@
+import { defineUnlistedScript } from 'wxt/utils/define-unlisted-script';
+import { targetFor } from '../core/recording/selector.ts';
+export default defineUnlistedScript(()=>{
+ const scope=globalThis as typeof globalThis & {__automationStudioPicker?:()=>void};scope.__automationStudioPicker?.();
+ const controller=new AbortController();let timer:ReturnType<typeof setTimeout>|undefined;let overlay:HTMLElement|undefined,outline:HTMLElement|undefined;
+ const stop=()=>{controller.abort();if(timer)clearTimeout(timer);overlay?.remove();outline?.remove();delete scope.__automationStudioPicker;};scope.__automationStudioPicker=stop;
+ const listener=(msg:unknown,sender:chrome.runtime.MessageSender,respond:(x:boolean)=>void)=>{if(sender.id!==chrome.runtime.id||!msg||typeof msg!=='object')return false;const m=msg as Record<string,unknown>;if(m.picker!=='start'||typeof m.token!=='string')return false;const token=m.token;if(timer)clearTimeout(timer);chrome.runtime.onMessage.removeListener(listener);overlay=document.createElement('div');overlay.textContent='Automation Studio · Select an element · Esc to cancel';overlay.style.cssText='all:initial!important;position:fixed!important;top:12px!important;left:50%!important;transform:translateX(-50%)!important;background:#4338ca!important;color:white!important;padding:10px 14px!important;font:13px system-ui!important;border-radius:8px!important;pointer-events:none!important;z-index:2147483647!important';document.documentElement.append(overlay);outline=document.createElement('div');outline.style.cssText='all:initial!important;position:fixed!important;pointer-events:none!important;outline:2px solid #6366f1!important;z-index:2147483646!important';document.documentElement.append(outline);
+ const source=(e:Event)=>e.composedPath().find(p=>p instanceof Element) as Element|undefined;
+ const opts={capture:true,signal:controller.signal};document.addEventListener('pointermove',e=>{if(!e.isTrusted)return;const el=source(e);if(el&&outline){const r=el.getBoundingClientRect();for(const [k,v] of Object.entries({left:r.left,top:r.top,width:r.width,height:r.height}))outline.style.setProperty(k,`${v}px`,'important');}},opts);
+ function finish(target:ReturnType<typeof targetFor>){stop();void chrome.runtime.sendMessage({picker:'result',token,target}).catch(()=>{});}
+ // Suppress pointer actions used for selection rather than activating the site.
+ for(const name of ['pointerdown','pointerup','mousedown','mouseup'] as const)window.addEventListener(name,e=>{if(e.isTrusted&&e.button===0){e.preventDefault();e.stopImmediatePropagation();}},opts);
+ window.addEventListener('click',e=>{if(!e.isTrusted||e.button!==0)return;e.preventDefault();e.stopImmediatePropagation();const el=source(e);if(el){const target=targetFor(el,location.origin);if(target){finish(target);return;}}if(overlay)overlay.textContent='This element is unsupported or sensitive. Choose another or press Esc.';},opts);
+ window.addEventListener('keydown',e=>{if(e.isTrusted&&e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();finish(null);}},opts);timer=setTimeout(()=>finish(null),60_000);respond(true);return false;};
+ chrome.runtime.onMessage.addListener(listener);controller.signal.addEventListener('abort',()=>chrome.runtime.onMessage.removeListener(listener),{once:true});timer=setTimeout(stop,60_000);
+});

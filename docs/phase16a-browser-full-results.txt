@@ -1,0 +1,15 @@
+
+> automation-studio@0.15.4 test:browser
+> node --experimental-transform-types --disable-warning=ExperimentalWarning tests/browser/adapter-smoke.mjs
+
+Real browser: Chrome/144.0.7559.96
+file:///mnt/data/phase16-work/AutomationStudio-Phase15D/tests/browser/adapter-smoke.mjs:50
+ for(let id=1;id<=2;id++){let ready=false;for(let i=0;i<60;i++){if(await evalTab(id,'document.readyState === "complete" && !!document.querySelector("#click")')){ready=true;break;}await sleep(100);}if(!ready)throw Error('Fixture not ready: '+await evalTab(id,'location.href+": "+document.body?.innerText'));}
+                                                                                                                                                                                                                     ^
+
+Error: Fixture not ready: chrome-error://chromewebdata/: 127.0.0.1 is blocked
+
+Your organization doesn’t allow you to view this site
+    at file:///mnt/data/phase16-work/AutomationStudio-Phase15D/tests/browser/adapter-smoke.mjs:50:214
+
+Node.js v22.16.0

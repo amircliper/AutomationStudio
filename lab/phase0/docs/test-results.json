@@ -1,0 +1,11 @@
+{
+  "environment": "Chromium 144.0.7559.96, Linux, managed browser",
+  "integration_status": "BLOCKED",
+  "observations": [
+    "Extension service worker did not appear within 15 seconds",
+    "chrome://extensions/ returned net::ERR_BLOCKED_BY_ADMINISTRATOR",
+    "Loopback fixture navigation returned net::ERR_BLOCKED_BY_ADMINISTRATOR"
+  ],
+  "mock_tests": "See unit-test-results.txt",
+  "manual_windows_tests": "NOT RUN"
+}

@@ -1,0 +1,12 @@
+
+> automation-studio@0.15.5 release:verify
+> node scripts/release-verify.mjs
+
+[PASSED] check:core: check-core.log; exit=0
+[PASSED] check:source: check-source.log; exit=0
+[PASSED] test:core: test-core.log; exit=0
+[FAILED] typecheck: typecheck.log; exit=1
+[BLOCKED] test: An earlier automated gate failed
+[BLOCKED] build: An earlier automated gate failed
+[BLOCKED] artifact: Build not verified
+Automated QA failed. Manual Chrome, visual, security and scope gates remain REQUIRED. No stable release approval. Report: /mnt/data/AutomationStudio-Phase16B/AutomationStudio-Phase16A/qa-results/verification.json

@@ -1,0 +1,7 @@
+
+> automation-studio@0.14.0 typecheck
+> wxt prepare && tsc --noEmit
+
+
+sh: 1: wxt: not found
+

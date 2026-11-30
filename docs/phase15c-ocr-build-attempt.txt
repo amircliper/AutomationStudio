@@ -1,0 +1,16 @@
+
+> automation-studio@0.15.2 prepare:ocr
+> node scripts/prepare-ocr.mjs
+
+file:///mnt/data/AutomationStudio-Phase15C/AutomationStudio-Phase15B/scripts/prepare-ocr.mjs:8
+for(const folder of [core,engine,lang])if(!existsSync(folder))throw Error(`Missing OCR dependency ${folder}. Install pinned dependencies before building.`);
+                                                                    ^
+
+Error: Missing OCR dependency /mnt/data/AutomationStudio-Phase15C/AutomationStudio-Phase15B/node_modules/tesseract.js-core. Install pinned dependencies before building.
+    at file:///mnt/data/AutomationStudio-Phase15C/AutomationStudio-Phase15B/scripts/prepare-ocr.mjs:8:69
+    at ModuleJob.run (node:internal/modules/esm/module_job:274:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:644:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.16.0
+DNS lookup exit: 2

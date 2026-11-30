@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: artifact checker accepts a structurally valid synthetic MV3 fixture
+ok 1 - artifact checker accepts a structurally valid synthetic MV3 fixture
+  ---
+  duration_ms: 12.877801
+  type: 'test'
+  ...
+# Subtest: artifact checker rejects stale version and missing generated entries
+ok 2 - artifact checker rejects stale version and missing generated entries
+  ---
+  duration_ms: 5.96662
+  type: 'test'
+  ...
+# Subtest: artifact checker rejects broad host access, unexpected permissions, and unsafe CSP
+ok 3 - artifact checker rejects broad host access, unexpected permissions, and unsafe CSP
+  ---
+  duration_ms: 4.574035
+  type: 'test'
+  ...
+# Subtest: artifact checker rejects paths outside the built extension
+ok 4 - artifact checker rejects paths outside the built extension
+  ---
+  duration_ms: 2.656151
+  type: 'test'
+  ...
+# Subtest: artifact checker rejects missing packaged OCR files or WASM permission
+ok 5 - artifact checker rejects missing packaged OCR files or WASM permission
+  ---
+  duration_ms: 4.487757
+  type: 'test'
+  ...
+# Subtest: artifact checker rejects empty generated entry files
+ok 6 - artifact checker rejects empty generated entry files
+  ---
+  duration_ms: 2.372416
+  type: 'test'
+  ...
+# Subtest: artifact checker rejects a missing script referenced by an entry page
+ok 7 - artifact checker rejects a missing script referenced by an entry page
+  ---
+  duration_ms: 3.513431
+  type: 'test'
+  ...
+# Subtest: artifact checker rejects a missing stylesheet or module preload
+ok 8 - artifact checker rejects a missing stylesheet or module preload
+  ---
+  duration_ms: 2.748004
+  type: 'test'
+  ...
+# Subtest: artifact checker rejects a shell without an external script
+ok 9 - artifact checker rejects a shell without an external script
+  ---
+  duration_ms: 2.632079
+  type: 'test'
+  ...
+# Subtest: artifact checker rejects a nonlocal script reference
+ok 10 - artifact checker rejects a nonlocal script reference
+  ---
+  duration_ms: 1.955856
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 156.402297

@@ -1,0 +1,106 @@
+v22.16.0
+Version 5.8.3
+Strict core check: PASS
+TAP version 13
+# Subtest: settings accept configurable positive integer limits without a fixed product cap
+ok 1 - settings accept configurable positive integer limits without a fixed product cap
+  ---
+  duration_ms: 1.39355
+  type: 'test'
+  ...
+# Subtest: settings reject invalid numbers, theme, unknown fields and incomplete input
+ok 2 - settings reject invalid numbers, theme, unknown fields and incomplete input
+  ---
+  duration_ms: 1.913213
+  type: 'test'
+  ...
+# Subtest: unknown exception is redacted
+ok 3 - unknown exception is redacted
+  ---
+  duration_ms: 0.888419
+  type: 'test'
+  ...
+# Subtest: strict protocol rejects invalid commands and extra fields
+ok 4 - strict protocol rejects invalid commands and extra fields
+  ---
+  duration_ms: 0.405841
+  type: 'test'
+  ...
+# Subtest: sender authorization requires exact extension ID and page URL
+ok 5 - sender authorization requires exact extension ID and page URL
+  ---
+  duration_ms: 0.252781
+  type: 'test'
+  ...
+# Subtest: health reports foundation only, not a working engine
+ok 6 - health reports foundation only, not a working engine
+  ---
+  duration_ms: 0.521937
+  type: 'test'
+  ...
+# Subtest: save and read settings via typed protocol, logs contain only structured metadata
+ok 7 - save and read settings via typed protocol, logs contain only structured metadata
+  ---
+  duration_ms: 0.500744
+  type: 'test'
+  ...
+# Subtest: invalid settings do not mutate repository or log input
+ok 8 - invalid settings do not mutate repository or log input
+  ---
+  duration_ms: 0.333683
+  type: 'test'
+  ...
+# Subtest: store errors map to safe error and never expose raw exception
+ok 9 - store errors map to safe error and never expose raw exception
+  ---
+  duration_ms: 0.532142
+  type: 'test'
+  ...
+# Subtest: client rejects stale IDs, malformed errors, and invalid payload types
+ok 10 - client rejects stale IDs, malformed errors, and invalid payload types
+  ---
+  duration_ms: 0.60383
+  type: 'test'
+  ...
+# Subtest: all seven sections have unique IDs and labels
+ok 11 - all seven sections have unique IDs and labels
+  ---
+  duration_ms: 1.073918
+  type: 'test'
+  ...
+# Subtest: command palette handles case, spacing, and multiword queries
+ok 12 - command palette handles case, spacing, and multiword queries
+  ---
+  duration_ms: 0.996101
+  type: 'test'
+  ...
+# Subtest: empty search shows all sections and unknown search returns none
+ok 13 - empty search shows all sections and unknown search returns none
+  ---
+  duration_ms: 0.170577
+  type: 'test'
+  ...
+# Subtest: side panel sender remains exact and does not authorize websites or arbitrary pages
+ok 14 - side panel sender remains exact and does not authorize websites or arbitrary pages
+  ---
+  duration_ms: 0.201453
+  type: 'test'
+  ...
+# Subtest: health decoder rejects stale phase data or invented engine availability
+ok 15 - health decoder rejects stale phase data or invented engine availability
+  ---
+  duration_ms: 0.660535
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 163.025469
+Syntax/transpile and relative import existence: 24 TypeScript files passed (not full typecheck).
+CSS parse: 215 top-level nodes.
+Phase 0 lab byte comparison: unchanged

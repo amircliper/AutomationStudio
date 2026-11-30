@@ -1,0 +1,1376 @@
+
+> automation-studio@0.12.0 test:core
+> node --experimental-transform-types --disable-warning=ExperimentalWarning --test tests/core/*.test.mjs
+
+TAP version 13
+# Subtest: CSV preserves leading zeros, quotes, multiline and trailing empty cells
+ok 1 - CSV preserves leading zeros, quotes, multiline and trailing empty cells
+  ---
+  duration_ms: 6.81882
+  type: 'test'
+  ...
+# Subtest: CSV empty and newline behavior
+ok 2 - CSV empty and newline behavior
+  ---
+  duration_ms: 0.813186
+  type: 'test'
+  ...
+# Subtest: CSV rejects malformed quotes and resource limits
+ok 3 - CSV rejects malformed quotes and resource limits
+  ---
+  duration_ms: 8.678763
+  type: 'test'
+  ...
+# Subtest: CSV output quotes strings and neutralizes spreadsheet formulas
+ok 4 - CSV output quotes strings and neutralizes spreadsheet formulas
+  ---
+  duration_ms: 0.689039
+  type: 'test'
+  ...
+# Subtest: CSV formatter rejects nested objects
+ok 5 - CSV formatter rejects nested objects
+  ---
+  duration_ms: 4.435256
+  type: 'test'
+  ...
+# Subtest: new declarative expression operations round trip and preserve types
+ok 6 - new declarative expression operations round trip and preserve types
+  ---
+  duration_ms: 2.122489
+  type: 'test'
+  ...
+# Subtest: JSON expressions reject dangerous keys and wrong operand types
+ok 7 - JSON expressions reject dangerous keys and wrong operand types
+  ---
+  duration_ms: 0.61063
+  type: 'test'
+  ...
+# Subtest: ISO date is deterministic UTC and rejects invalid range
+ok 8 - ISO date is deterministic UTC and rejects invalid range
+  ---
+  duration_ms: 4.972646
+  type: 'test'
+  ...
+# Subtest: schedule validates origin, interval, and fixed project revision
+ok 9 - schedule validates origin, interval, and fixed project revision
+  ---
+  duration_ms: 1.535084
+  type: 'test'
+  ...
+# Subtest: one-time scheduling persists claim before dispatch and does not replay
+ok 10 - one-time scheduling persists claim before dispatch and does not replay
+  ---
+  duration_ms: 7.154185
+  type: 'test'
+  ...
+# Subtest: recurring scheduling advances from original due time, not actual launch
+ok 11 - recurring scheduling advances from original due time, not actual launch
+  ---
+  duration_ms: 1.577158
+  type: 'test'
+  ...
+# Subtest: missed schedule is skipped without backfill
+ok 12 - missed schedule is skipped without backfill
+  ---
+  duration_ms: 0.961449
+  type: 'test'
+  ...
+# Subtest: new Chrome session disables previously bound schedules
+ok 13 - new Chrome session disables previously bound schedules
+  ---
+  duration_ms: 5.002071
+  type: 'test'
+  ...
+# Subtest: restart with pending claim marks unknown and disables recurring launch
+ok 14 - restart with pending claim marks unknown and disables recurring launch
+  ---
+  duration_ms: 0.80273
+  type: 'test'
+  ...
+# Subtest: failed launch disables schedule rather than attempting on another tab
+ok 15 - failed launch disables schedule rather than attempting on another tab
+  ---
+  duration_ms: 0.752364
+  type: 'test'
+  ...
+# Subtest: stop all prevents pending launches and remove deletes the schedule
+ok 16 - stop all prevents pending launches and remove deletes the schedule
+  ---
+  duration_ms: 1.065336
+  type: 'test'
+  ...
+# Subtest: schedule messaging uses typed request and validates response
+ok 17 - schedule messaging uses typed request and validates response
+  ---
+  duration_ms: 5.358398
+  type: 'test'
+  ...
+# Subtest: browser actions parse round-trip with fallback selectors and default mode
+ok 18 - browser actions parse round-trip with fallback selectors and default mode
+  ---
+  duration_ms: 3.356509
+  type: 'test'
+  ...
+# Subtest: rejects unsupported operations, arbitrary code, unsafe schemes, credentials and CDP iframe coordinates
+ok 19 - rejects unsupported operations, arbitrary code, unsafe schemes, credentials and CDP iframe coordinates
+  ---
+  duration_ms: 1.002351
+  type: 'test'
+  ...
+# Subtest: CDP click sends ordered commands to explicit tab and detaches
+ok 20 - CDP click sends ordered commands to explicit tab and detaches
+  ---
+  duration_ms: 1.606122
+  type: 'test'
+  ...
+# Subtest: DOM operation passes static function and user data separately
+ok 21 - DOM operation passes static function and user data separately
+  ---
+  duration_ms: 0.715719
+  type: 'test'
+  ...
+# Subtest: missing read-only element returns false; ambiguous target does not click
+ok 22 - missing read-only element returns false; ambiguous target does not click
+  ---
+  duration_ms: 0.841609
+  type: 'test'
+  ...
+# Subtest: origin mismatch is a precondition failure without input
+ok 23 - origin mismatch is a precondition failure without input
+  ---
+  duration_ms: 0.485693
+  type: 'test'
+  ...
+# Subtest: URL wait is exact and navigation is separately acknowledged
+ok 24 - URL wait is exact and navigation is separately acknowledged
+  ---
+  duration_ms: 0.587636
+  type: 'test'
+  ...
+# Subtest: navigation rejects protocol-reported errors and download responses
+ok 25 - navigation rejects protocol-reported errors and download responses
+  ---
+  duration_ms: 5.3526
+  type: 'test'
+  ...
+# Subtest: CDP type verifies focused target then inserts literal text
+ok 26 - CDP type verifies focused target then inserts literal text
+  ---
+  duration_ms: 1.142572
+  type: 'test'
+  ...
+# Subtest: CDP abort after acknowledged press still releases mouse
+ok 27 - CDP abort after acknowledged press still releases mouse
+  ---
+  duration_ms: 1.18095
+  type: 'test'
+  ...
+# Subtest: attach failure does not detach another debugger session
+ok 28 - attach failure does not detach another debugger session
+  ---
+  duration_ms: 24.358131
+  type: 'test'
+  ...
+# Subtest: rejects restricted page before sending inputs
+ok 29 - rejects restricted page before sending inputs
+  ---
+  duration_ms: 0.700335
+  type: 'test'
+  ...
+# Subtest: CDP refuses stale coordinates after hover changes layout
+ok 30 - CDP refuses stale coordinates after hover changes layout
+  ---
+  duration_ms: 0.667006
+  type: 'test'
+  ...
+# Subtest: durable marker exists before browser side effect; successful ack clears it
+ok 31 - durable marker exists before browser side effect; successful ack clears it
+  ---
+  duration_ms: 38.021738
+  type: 'test'
+  ...
+# Subtest: unknown browser outcome is terminal even with retry policy
+ok 32 - unknown browser outcome is terminal even with retry policy
+  ---
+  duration_ms: 3.994001
+  type: 'test'
+  ...
+# Subtest: known safe precondition failure uses configured retry
+ok 33 - known safe precondition failure uses configured retry
+  ---
+  duration_ms: 5.455544
+  type: 'test'
+  ...
+# Subtest: same-session restart never replays durable unacknowledged effect
+ok 34 - same-session restart never replays durable unacknowledged effect
+  ---
+  duration_ms: 4.118859
+  type: 'test'
+  ...
+# Subtest: stop in-flight action marks unknown and holds tab until adapter settles
+ok 35 - stop in-flight action marks unknown and holds tab until adapter settles
+  ---
+  duration_ms: 3.965689
+  type: 'test'
+  ...
+# Subtest: ack storage failure leaves marker; next tick fails closed without replay
+ok 36 - ack storage failure leaves marker; next tick fails closed without replay
+  ---
+  duration_ms: 2.541702
+  type: 'test'
+  ...
+# Subtest: long read-only waits coexist with effect on another tab
+ok 37 - long read-only waits coexist with effect on another tab
+  ---
+  duration_ms: 7.9536
+  type: 'test'
+  ...
+# Subtest: closing target while effect active cannot allow automatic rebind
+ok 38 - closing target while effect active cannot allow automatic rebind
+  ---
+  duration_ms: 2.9782
+  type: 'test'
+  ...
+# Subtest: read-only timeout executes selected error branch without dispatching click
+ok 39 - read-only timeout executes selected error branch without dispatching click
+  ---
+  duration_ms: 4.473063
+  type: 'test'
+  ...
+# Subtest: effect intent write failure prevents adapter dispatch
+ok 40 - effect intent write failure prevents adapter dispatch
+  ---
+  duration_ms: 3.7215
+  type: 'test'
+  ...
+# Subtest: type supports declarative variable expressions resolved before dispatch
+ok 41 - type supports declarative variable expressions resolved before dispatch
+  ---
+  duration_ms: 5.573522
+  type: 'test'
+  ...
+# Subtest: type expression of wrong type fails before browser dispatch
+ok 42 - type expression of wrong type fails before browser dispatch
+  ---
+  duration_ms: 17.641485
+  type: 'test'
+  ...
+# Subtest: read-only extraction validates result name and attribute allowlist
+ok 43 - read-only extraction validates result name and attribute allowlist
+  ---
+  duration_ms: 1.178176
+  type: 'test'
+  ...
+# Subtest: CDP extraction returns structured data without input dispatch
+ok 44 - CDP extraction returns structured data without input dispatch
+  ---
+  duration_ms: 0.428035
+  type: 'test'
+  ...
+# Subtest: scheduler persists extracted value into run-local scope without effect marker
+ok 45 - scheduler persists extracted value into run-local scope without effect marker
+  ---
+  duration_ms: 3.036167
+  type: 'test'
+  ...
+# Subtest: tab metadata omits URL path/query/fragment and excludes incognito
+ok 46 - tab metadata omits URL path/query/fragment and excludes incognito
+  ---
+  duration_ms: 0.980968
+  type: 'test'
+  ...
+# Subtest: restricted, missing, frozen, discarded and navigating tabs cannot start
+ok 47 - restricted, missing, frozen, discarded and navigating tabs cannot start
+  ---
+  duration_ms: 0.32497
+  type: 'test'
+  ...
+# Subtest: batch parser rejects duplicate, empty, oversized and invalid tab lists
+ok 48 - batch parser rejects duplicate, empty, oversized and invalid tab lists
+  ---
+  duration_ms: 5.809919
+  type: 'test'
+  ...
+# Subtest: batch parser rejects wrong versions, invalid run modes and extra data
+ok 49 - batch parser rejects wrong versions, invalid run modes and extra data
+  ---
+  duration_ms: 0.744242
+  type: 'test'
+  ...
+# Subtest: same saved snapshot produces independent runs with distinct IDs and tab ownership
+ok 50 - same saved snapshot produces independent runs with distinct IDs and tab ownership
+  ---
+  duration_ms: 16.213452
+  type: 'test'
+  ...
+# Subtest: one occupied tab fails without preventing another tab from starting
+ok 51 - one occupied tab fails without preventing another tab from starting
+  ---
+  duration_ms: 1.518949
+  type: 'test'
+  ...
+# Subtest: recording ownership blocks batch launch on that tab
+ok 52 - recording ownership blocks batch launch on that tab
+  ---
+  duration_ms: 5.063864
+  type: 'test'
+  ...
+# Subtest: browser eligibility is checked for each tab and errors are sanitized
+ok 53 - browser eligibility is checked for each tab and errors are sanitized
+  ---
+  duration_ms: 0.907568
+  type: 'test'
+  ...
+# Subtest: stale saved revision rejects entire request before any run exists
+ok 54 - stale saved revision rejects entire request before any run exists
+  ---
+  duration_ms: 0.795308
+  type: 'test'
+  ...
+# Subtest: cancellation guard blocks remaining starts after stop request during validation
+ok 55 - cancellation guard blocks remaining starts after stop request during validation
+  ---
+  duration_ms: 1.403195
+  type: 'test'
+  ...
+# Subtest: stop-all stops active and queued batch runs; list polling does not kick scheduler
+ok 56 - stop-all stops active and queued batch runs; list polling does not kick scheduler
+  ---
+  duration_ms: 6.06904
+  type: 'test'
+  ...
+# Subtest: reopened browser does not reserve unrelated reused tab ID; rebind must be explicit
+ok 57 - reopened browser does not reserve unrelated reused tab ID; rebind must be explicit
+  ---
+  duration_ms: 33.421188
+  type: 'test'
+  ...
+# Subtest: monitor controls reflect waiting, paused, in-flight, binding and terminal states
+ok 58 - monitor controls reflect waiting, paused, in-flight, binding and terminal states
+  ---
+  duration_ms: 5.66505
+  type: 'test'
+  ...
+# Subtest: batch response refuses mismatched run IDs, duplicate tab results and injected errors
+ok 59 - batch response refuses mismatched run IDs, duplicate tab results and injected errors
+  ---
+  duration_ms: 1.02139
+  type: 'test'
+  ...
+# Subtest: duration rendering is stable across hours and clamps negative remaining time
+ok 60 - duration rendering is stable across hours and clamps negative remaining time
+  ---
+  duration_ms: 0.154112
+  type: 'test'
+  ...
+# Subtest: settings accept configurable positive integer limits without a fixed product cap
+ok 61 - settings accept configurable positive integer limits without a fixed product cap
+  ---
+  duration_ms: 1.274912
+  type: 'test'
+  ...
+# Subtest: settings reject invalid numbers, theme, unknown fields and incomplete input
+ok 62 - settings reject invalid numbers, theme, unknown fields and incomplete input
+  ---
+  duration_ms: 0.727537
+  type: 'test'
+  ...
+# Subtest: unknown exception is redacted
+ok 63 - unknown exception is redacted
+  ---
+  duration_ms: 0.770732
+  type: 'test'
+  ...
+# Subtest: strict protocol rejects invalid commands and extra fields
+ok 64 - strict protocol rejects invalid commands and extra fields
+  ---
+  duration_ms: 4.632374
+  type: 'test'
+  ...
+# Subtest: sender authorization requires exact extension ID and page URL
+ok 65 - sender authorization requires exact extension ID and page URL
+  ---
+  duration_ms: 0.260603
+  type: 'test'
+  ...
+# Subtest: health reports foundation only, not a working engine
+ok 66 - health reports foundation only, not a working engine
+  ---
+  duration_ms: 0.789089
+  type: 'test'
+  ...
+# Subtest: save and read settings via typed protocol, logs contain only structured metadata
+ok 67 - save and read settings via typed protocol, logs contain only structured metadata
+  ---
+  duration_ms: 0.527585
+  type: 'test'
+  ...
+# Subtest: invalid settings do not mutate repository or log input
+ok 68 - invalid settings do not mutate repository or log input
+  ---
+  duration_ms: 0.314834
+  type: 'test'
+  ...
+# Subtest: store errors map to safe error and never expose raw exception
+ok 69 - store errors map to safe error and never expose raw exception
+  ---
+  duration_ms: 0.51088
+  type: 'test'
+  ...
+# Subtest: client rejects stale IDs, malformed errors, and invalid payload types
+ok 70 - client rejects stale IDs, malformed errors, and invalid payload types
+  ---
+  duration_ms: 0.475497
+  type: 'test'
+  ...
+# Subtest: execution messages are validated, routed and summaries omit workflow data
+ok 71 - execution messages are validated, routed and summaries omit workflow data
+  ---
+  duration_ms: 82.136215
+  type: 'test'
+  ...
+# Subtest: start paused reserves tab and executes no action
+ok 72 - start paused reserves tab and executes no action
+  ---
+  duration_ms: 9.089382
+  type: 'test'
+  ...
+# Subtest: breakpoint pauses before side effect and continue bypasses once
+ok 73 - breakpoint pauses before side effect and continue bypasses once
+  ---
+  duration_ms: 13.644429
+  type: 'test'
+  ...
+# Subtest: step into pauses at first child of call; watches active local scope
+ok 74 - step into pauses at first child of call; watches active local scope
+  ---
+  duration_ms: 7.683723
+  type: 'test'
+  ...
+# Subtest: step over function pauses at caller next action
+ok 75 - step over function pauses at caller next action
+  ---
+  duration_ms: 2.615723
+  type: 'test'
+  ...
+# Subtest: stepping delay waits until safe boundary; unrelated run continues
+ok 76 - stepping delay waits until safe boundary; unrelated run continues
+  ---
+  duration_ms: 3.274386
+  type: 'test'
+  ...
+# Subtest: timeline includes fault even when error policy skips it
+ok 77 - timeline includes fault even when error policy skips it
+  ---
+  duration_ms: 5.967596
+  type: 'test'
+  ...
+# Subtest: timeline bounded, monotonic and persisted across reload
+ok 78 - timeline bounded, monotonic and persisted across reload
+  ---
+  duration_ms: 1523.358176
+  type: 'test'
+  ...
+# Subtest: no default value disclosure; explicit watch bounded
+ok 79 - no default value disclosure; explicit watch bounded
+  ---
+  duration_ms: 1.552561
+  type: 'test'
+  ...
+# Subtest: invalid breakpoint and active debug command rejected
+ok 80 - invalid breakpoint and active debug command rejected
+  ---
+  duration_ms: 1.268402
+  type: 'test'
+  ...
+# Subtest: failed persistence never publishes timeline or action state
+ok 81 - failed persistence never publishes timeline or action state
+  ---
+  duration_ms: 1.236865
+  type: 'test'
+  ...
+# Subtest: typed monitoring messages reject malformed payloads and validate response
+ok 82 - typed monitoring messages reject malformed payloads and validate response
+  ---
+  duration_ms: 1.458448
+  type: 'test'
+  ...
+# Subtest: old records without timeline remain inspectable
+ok 83 - old records without timeline remain inspectable
+  ---
+  duration_ms: 0.595498
+  type: 'test'
+  ...
+# Subtest: breakpoint hits again in loop after continuing once
+ok 84 - breakpoint hits again in loop after continuing once
+  ---
+  duration_ms: 7.287887
+  type: 'test'
+  ...
+# Subtest: breakpoint state and bypass survive a worker restart
+ok 85 - breakpoint state and bypass survive a worker restart
+  ---
+  duration_ms: 2.227989
+  type: 'test'
+  ...
+# Subtest: SHA-256 stable and includes pixel dimensions and content
+ok 86 - SHA-256 stable and includes pixel dimensions and content
+  ---
+  duration_ms: 14.432246
+  type: 'test'
+  ...
+# Subtest: pack deduplicates nested branch, function and error policy images and preserves original
+ok 87 - pack deduplicates nested branch, function and error policy images and preserves original
+  ---
+  duration_ms: 4.820137
+  type: 'test'
+  ...
+# Subtest: asset inventory deduplicates across projects and counts each use
+ok 88 - asset inventory deduplicates across projects and counts each use
+  ---
+  duration_ms: 1.703327
+  type: 'test'
+  ...
+# Subtest: packing leaves image-shaped literal values untouched
+ok 89 - packing leaves image-shaped literal values untouched
+  ---
+  duration_ms: 0.766095
+  type: 'test'
+  ...
+# Subtest: missing asset or extra reference rejects package
+ok 90 - missing asset or extra reference rejects package
+  ---
+  duration_ms: 2.265034
+  type: 'test'
+  ...
+# Subtest: image dimensions mismatch rejects hydration
+ok 91 - image dimensions mismatch rejects hydration
+  ---
+  duration_ms: 2.001787
+  type: 'test'
+  ...
+# Subtest: FLOW round trip preserves workflow and metadata and contains one asset
+ok 92 - FLOW round trip preserves workflow and metadata and contains one asset
+  ---
+  duration_ms: 3.464332
+  type: 'test'
+  ...
+# Subtest: backup across projects stores one image and restores both
+ok 93 - backup across projects stores one image and restores both
+  ---
+  duration_ms: 3.912008
+  type: 'test'
+  ...
+# Subtest: legacy JSON without images round trips
+ok 94 - legacy JSON without images round trips
+  ---
+  duration_ms: 0.748779
+  type: 'test'
+  ...
+# Subtest: CRC32 standard vector and valid ZIP store round trip
+ok 95 - CRC32 standard vector and valid ZIP store round trip
+  ---
+  duration_ms: 0.590099
+  type: 'test'
+  ...
+# Subtest: truncated archive and byte corruption are rejected
+ok 96 - truncated archive and byte corruption are rejected
+  ---
+  duration_ms: 2.323373
+  type: 'test'
+  ...
+# Subtest: path traversal, unknown files, duplicate ZIP names and compressed entries are rejected
+ok 97 - path traversal, unknown files, duplicate ZIP names and compressed entries are rejected
+  ---
+  duration_ms: 0.346432
+  type: 'test'
+  ...
+# Subtest: manifest version, type and extra file validation
+ok 98 - manifest version, type and extra file validation
+  ---
+  duration_ms: 2.852901
+  type: 'test'
+  ...
+# Subtest: asset hash rejects tampered image even when archive CRC is valid
+ok 99 - asset hash rejects tampered image even when archive CRC is valid
+  ---
+  duration_ms: 2.096831
+  type: 'test'
+  ...
+# Subtest: unknown action and unsafe project keys rejected after hydration
+ok 100 - unknown action and unsafe project keys rejected after hydration
+  ---
+  duration_ms: 0.432472
+  type: 'test'
+  ...
+# Subtest: single FLOW requires exactly one project; backup requires nonempty and bounded count
+ok 101 - single FLOW requires exactly one project; backup requires nonempty and bounded count
+  ---
+  duration_ms: 0.556699
+  type: 'test'
+  ...
+# Subtest: metadata trims folder, rejects duplicate tags ignoring case, bounds and comma
+ok 102 - metadata trims folder, rejects duplicate tags ignoring case, bounds and comma
+  ---
+  duration_ms: 0.207884
+  type: 'test'
+  ...
+# Subtest: older saves preserve metadata; version remains optimistic
+ok 103 - older saves preserve metadata; version remains optimistic
+  ---
+  duration_ms: 0.399703
+  type: 'test'
+  ...
+# Subtest: backup copies require fresh unique project IDs and expectedVersion zero
+ok 104 - backup copies require fresh unique project IDs and expectedVersion zero
+  ---
+  duration_ms: 0.319141
+  type: 'test'
+  ...
+# Subtest: typed project history, delete and backup restore commands validate payloads
+ok 105 - typed project history, delete and backup restore commands validate payloads
+  ---
+  duration_ms: 0.643821
+  type: 'test'
+  ...
+# Subtest: service delegates revision history, restore copies and versioned removal to repository
+ok 106 - service delegates revision history, restore copies and versioned removal to repository
+  ---
+  duration_ms: 0.794618
+  type: 'test'
+  ...
+# Subtest: smart mode consolidates consecutive text for the same target
+ok 107 - smart mode consolidates consecutive text for the same target
+  ---
+  duration_ms: 2.525908
+  type: 'test'
+  ...
+# Subtest: smart mode does not merge text across intervening clicks or different selectors
+ok 108 - smart mode does not merge text across intervening clicks or different selectors
+  ---
+  duration_ms: 1.166147
+  type: 'test'
+  ...
+# Subtest: exact mode preserves input snapshots and recorded timing
+ok 109 - exact mode preserves input snapshots and recorded timing
+  ---
+  duration_ms: 1.492279
+  type: 'test'
+  ...
+# Subtest: text opt-out rejects even incoming type events before persistence
+ok 110 - text opt-out rejects even incoming type events before persistence
+  ---
+  duration_ms: 0.269526
+  type: 'test'
+  ...
+# Subtest: omitted event contains no captured payload
+ok 111 - omitted event contains no captured payload
+  ---
+  duration_ms: 0.136706
+  type: 'test'
+  ...
+# Subtest: sensitive field hints are detected without reading value
+ok 112 - sensitive field hints are detected without reading value
+  ---
+  duration_ms: 0.439523
+  type: 'test'
+  ...
+# Subtest: navigation uses wait for site-driven transitions and navigate for direct transitions
+ok 113 - navigation uses wait for site-driven transitions and navigate for direct transitions
+  ---
+  duration_ms: 1.297707
+  type: 'test'
+  ...
+# Subtest: URL policy rejects query, hash, credentials, non-http and foreign targets
+ok 114 - URL policy rejects query, hash, credentials, non-http and foreign targets
+  ---
+  duration_ms: 0.553113
+  type: 'test'
+  ...
+# Subtest: capture schema rejects executable or unknown data and navigation from content scripts
+ok 115 - capture schema rejects executable or unknown data and navigation from content scripts
+  ---
+  duration_ms: 0.552212
+  type: 'test'
+  ...
+# Subtest: capture is restricted to bound tab, frame, document and token
+ok 116 - capture is restricted to bound tab, frame, document and token
+  ---
+  duration_ms: 1.324607
+  type: 'test'
+  ...
+# Subtest: acknowledged duplicate event is idempotent and gap interrupts draft
+ok 117 - acknowledged duplicate event is idempotent and gap interrupts draft
+  ---
+  duration_ms: 5.330305
+  type: 'test'
+  ...
+# Subtest: second recording cannot start while first owns a tab, including another tab
+ok 118 - second recording cannot start while first owns a tab, including another tab
+  ---
+  duration_ms: 0.47793
+  type: 'test'
+  ...
+# Subtest: stop persists draft, releases tab, and exports canonical workflow
+ok 119 - stop persists draft, releases tab, and exports canonical workflow
+  ---
+  duration_ms: 0.602909
+  type: 'test'
+  ...
+# Subtest: same origin navigation changes document binding and token; other tab navigation ignored
+ok 120 - same origin navigation changes document binding and token; other tab navigation ignored
+  ---
+  duration_ms: 0.894839
+  type: 'test'
+  ...
+# Subtest: cross origin navigation and closed tabs interrupt and save draft
+ok 121 - cross origin navigation and closed tabs interrupt and save draft
+  ---
+  duration_ms: 4.950984
+  type: 'test'
+  ...
+# Subtest: cold restart never reattaches or resumes active recording
+ok 122 - cold restart never reattaches or resumes active recording
+  ---
+  duration_ms: 0.496638
+  type: 'test'
+  ...
+# Subtest: warm restart verifies existing live agent without reinjection
+ok 123 - warm restart verifies existing live agent without reinjection
+  ---
+  duration_ms: 0.370288
+  type: 'test'
+  ...
+# Subtest: warm restart with missing agent interrupts instead of silently restarting
+ok 124 - warm restart with missing agent interrupts instead of silently restarting
+  ---
+  duration_ms: 0.361705
+  type: 'test'
+  ...
+# Subtest: scheduler shares tab lock with recorder while independent tab still starts
+ok 125 - scheduler shares tab lock with recorder while independent tab still starts
+  ---
+  duration_ms: 2.091052
+  type: 'test'
+  ...
+# Subtest: typed recorder commands and responses validate contracts; summaries omit recorded text
+ok 126 - typed recorder commands and responses validate contracts; summaries omit recorded text
+  ---
+  duration_ms: 5.204415
+  type: 'test'
+  ...
+# Subtest: delay and never-timeout signal do not block another run; match after minutes
+ok 127 - delay and never-timeout signal do not block another run; match after minutes
+  ---
+  duration_ms: 15.042767
+  type: 'test'
+  ...
+# Subtest: timeout executes branch and does not repeat prior steps
+ok 128 - timeout executes branch and does not repeat prior steps
+  ---
+  duration_ms: 8.593515
+  type: 'test'
+  ...
+# Subtest: retry delays then succeeds, max retries are bounded
+ok 129 - retry delays then succeeds, max retries are bounded
+  ---
+  duration_ms: 8.767217
+  type: 'test'
+  ...
+# Subtest: pause freezes remaining timeout, resumes after re-admission
+ok 130 - pause freezes remaining timeout, resumes after re-admission
+  ---
+  duration_ms: 4.471351
+  type: 'test'
+  ...
+# Subtest: stale probe result cannot advance stopped run
+ok 131 - stale probe result cannot advance stopped run
+  ---
+  duration_ms: 2.22266
+  type: 'test'
+  ...
+# Subtest: probe capacity is independent and released after completion
+ok 132 - probe capacity is independent and released after completion
+  ---
+  duration_ms: 4.633095
+  type: 'test'
+  ...
+# Subtest: admission queues excess runs; paused releases admission but retains tab ownership
+ok 133 - admission queues excess runs; paused releases admission but retains tab ownership
+  ---
+  duration_ms: 3.1511
+  type: 'test'
+  ...
+# Subtest: closed tab pauses safely; rebind rejects existing owner
+ok 134 - closed tab pauses safely; rebind rejects existing owner
+  ---
+  duration_ms: 2.946752
+  type: 'test'
+  ...
+# Subtest: cold restart freezes time and requires explicit rebind and resume
+ok 135 - cold restart freezes time and requires explicit rebind and resume
+  ---
+  duration_ms: 3.568249
+  type: 'test'
+  ...
+# Subtest: same session restart restores safe logic wait without resetting deadline
+ok 136 - same session restart restores safe logic wait without resetting deadline
+  ---
+  duration_ms: 2.329541
+  type: 'test'
+  ...
+# Subtest: checkpoint retains shared workflow scope and nested call stack through structured clone
+ok 137 - checkpoint retains shared workflow scope and nested call stack through structured clone
+  ---
+  duration_ms: 1.261492
+  type: 'test'
+  ...
+# Subtest: skip failure preserves previous variable and continues following step
+ok 138 - skip failure preserves previous variable and continues following step
+  ---
+  duration_ms: 4.531732
+  type: 'test'
+  ...
+# Subtest: manual skip after fault pause continues; manual resume retries only fault
+ok 139 - manual skip after fault pause continues; manual resume retries only fault
+  ---
+  duration_ms: 3.391993
+  type: 'test'
+  ...
+# Subtest: count mode resets run scope between iterations and records completed count
+ok 140 - count mode resets run scope between iterations and records completed count
+  ---
+  duration_ms: 16.592002
+  type: 'test'
+  ...
+# Subtest: duration ends waiting safely, never-timeout cannot outrun duration
+ok 141 - duration ends waiting safely, never-timeout cannot outrun duration
+  ---
+  duration_ms: 1.942198
+  type: 'test'
+  ...
+# Subtest: delay-after applies to successful step, not disabled step
+ok 142 - delay-after applies to successful step, not disabled step
+  ---
+  duration_ms: 2.154819
+  type: 'test'
+  ...
+# Subtest: failed persistence never advances in-memory authoritative state
+ok 143 - failed persistence never advances in-memory authoritative state
+  ---
+  duration_ms: 1.083634
+  type: 'test'
+  ...
+# Subtest: stop all prevents later transitions and releases tab ownership
+ok 144 - stop all prevents later transitions and releases tab ownership
+  ---
+  duration_ms: 1.702046
+  type: 'test'
+  ...
+# Subtest: queued re-resume does not double-freeze remaining delay
+ok 145 - queued re-resume does not double-freeze remaining delay
+  ---
+  duration_ms: 1.987455
+  type: 'test'
+  ...
+# Subtest: invalid config and unsupported probe fail safely
+ok 146 - invalid config and unsupported probe fail safely
+  ---
+  duration_ms: 1.252348
+  type: 'test'
+  ...
+# Subtest: probe slots rotate fairly between due runs
+ok 147 - probe slots rotate fairly between due runs
+  ---
+  duration_ms: 3.046693
+  type: 'test'
+  ...
+# Subtest: skip on interrupted tab cannot bypass binding requirement
+ok 148 - skip on interrupted tab cannot bypass binding requirement
+  ---
+  duration_ms: 2.017412
+  type: 'test'
+  ...
+# Subtest: new project is a valid empty canonical workflow
+ok 149 - new project is a valid empty canonical workflow
+  ---
+  duration_ms: 2.284914
+  type: 'test'
+  ...
+# Subtest: all standalone catalog templates are schema-valid in their proper context
+ok 150 - all standalone catalog templates are schema-valid in their proper context
+  ---
+  duration_ms: 4.81594
+  type: 'test'
+  ...
+# Subtest: catalog creates safe non-resolving browser placeholder targets
+ok 151 - catalog creates safe non-resolving browser placeholder targets
+  ---
+  duration_ms: 0.162465
+  type: 'test'
+  ...
+# Subtest: nested insert leaves original untouched and records expected branch
+ok 152 - nested insert leaves original untouched and records expected branch
+  ---
+  duration_ms: 0.606394
+  type: 'test'
+  ...
+# Subtest: reorder up and down in same list
+ok 153 - reorder up and down in same list
+  ---
+  duration_ms: 0.37113
+  type: 'test'
+  ...
+# Subtest: cross branch drag preserves subtree
+ok 154 - cross branch drag preserves subtree
+  ---
+  duration_ms: 1.340281
+  type: 'test'
+  ...
+# Subtest: drag into own descendant is rejected without modifying input
+ok 155 - drag into own descendant is rejected without modifying input
+  ---
+  duration_ms: 0.338009
+  type: 'test'
+  ...
+# Subtest: drag onto same step is a no-op
+ok 156 - drag onto same step is a no-op
+  ---
+  duration_ms: 0.159911
+  type: 'test'
+  ...
+# Subtest: unknown branch or drop anchor is rejected
+ok 157 - unknown branch or drop anchor is rejected
+  ---
+  duration_ms: 0.498761
+  type: 'test'
+  ...
+# Subtest: deep duplicate replaces IDs in conditional, loop and error branches
+ok 158 - deep duplicate replaces IDs in conditional, loop and error branches
+  ---
+  duration_ms: 0.779646
+  type: 'test'
+  ...
+# Subtest: remove subtree and update fields without mutating earlier snapshots
+ok 159 - remove subtree and update fields without mutating earlier snapshots
+  ---
+  duration_ms: 0.298299
+  type: 'test'
+  ...
+# Subtest: undo and redo restore prior branch trees, new edit clears redo
+ok 160 - undo and redo restore prior branch trees, new edit clears redo
+  ---
+  duration_ms: 0.565362
+  type: 'test'
+  ...
+# Subtest: undo history bounded to 50 snapshots
+ok 161 - undo history bounded to 50 snapshots
+  ---
+  duration_ms: 0.378851
+  type: 'test'
+  ...
+# Subtest: function and subworkflow templates bind required argument names
+ok 162 - function and subworkflow templates bind required argument names
+  ---
+  duration_ms: 0.667186
+  type: 'test'
+  ...
+# Subtest: single-step preview uses canonical bundle and never changes original
+ok 163 - single-step preview uses canonical bundle and never changes original
+  ---
+  duration_ms: 0.390179
+  type: 'test'
+  ...
+# Subtest: single-step preview refuses nested and disabled steps
+ok 164 - single-step preview refuses nested and disabled steps
+  ---
+  duration_ms: 0.544161
+  type: 'test'
+  ...
+# Subtest: browser presence includes nested function, conditional and error branch
+ok 165 - browser presence includes nested function, conditional and error branch
+  ---
+  duration_ms: 0.349677
+  type: 'test'
+  ...
+# Subtest: project save validates canonical schema and optimistic version increments
+ok 166 - project save validates canonical schema and optimistic version increments
+  ---
+  duration_ms: 0.558752
+  type: 'test'
+  ...
+# Subtest: project save rejects stale or nonexistent expected version
+ok 167 - project save rejects stale or nonexistent expected version
+  ---
+  duration_ms: 0.594917
+  type: 'test'
+  ...
+# Subtest: project and picker messages reject malformed payload and response
+ok 168 - project and picker messages reject malformed payload and response
+  ---
+  duration_ms: 0.906276
+  type: 'test'
+  ...
+# Subtest: background project route validates, commits, lists and rejects conflict
+ok 169 - background project route validates, commits, lists and rejects conflict
+  ---
+  duration_ms: 1.305689
+  type: 'test'
+  ...
+# Subtest: picker binds selection to issued token, tab and document and supports expiry
+ok 170 - picker binds selection to issued token, tab and document and supports expiry
+  ---
+  duration_ms: 21.86348
+  type: 'test'
+  ...
+# Subtest: validates canonical RGB data, origin, scale bounds and region
+ok 171 - validates canonical RGB data, origin, scale bounds and region
+  ---
+  duration_ms: 3.072362
+  type: 'test'
+  ...
+# Subtest: exact match returns pixel bounds and score
+ok 172 - exact match returns pixel bounds and score
+  ---
+  duration_ms: 1.390366
+  type: 'test'
+  ...
+# Subtest: missing template and too small region are correctly negative
+ok 173 - missing template and too small region are correctly negative
+  ---
+  duration_ms: 0.881629
+  type: 'test'
+  ...
+# Subtest: threshold allows small color variation but exact threshold rejects it
+ok 174 - threshold allows small color variation but exact threshold rejects it
+  ---
+  duration_ms: 1.190855
+  type: 'test'
+  ...
+# Subtest: multiple distinct matches are ambiguous; region narrows selection
+ok 175 - multiple distinct matches are ambiguous; region narrows selection
+  ---
+  duration_ms: 1.560692
+  type: 'test'
+  ...
+# Subtest: discrete multiscale search finds scaled image
+ok 176 - discrete multiscale search finds scaled image
+  ---
+  duration_ms: 0.522297
+  type: 'test'
+  ...
+# Subtest: matching rejects malformed raster and honors abort
+ok 177 - matching rejects malformed raster and honors abort
+  ---
+  duration_ms: 0.443789
+  type: 'test'
+  ...
+# Subtest: unconfigured visual steps cannot be saved or executed and condition has nested branches
+ok 178 - unconfigured visual steps cannot be saved or executed and condition has nested branches
+  ---
+  duration_ms: 2.572017
+  type: 'test'
+  ...
+# Subtest: capture targets assigned tab; smart click maps raster to CSS pixels
+ok 179 - capture targets assigned tab; smart click maps raster to CSS pixels
+  ---
+  duration_ms: 1.186639
+  type: 'test'
+  ...
+# Subtest: image read-only checks never dispatch input; ambiguous counts as present
+ok 180 - image read-only checks never dispatch input; ambiguous counts as present
+  ---
+  duration_ms: 0.844293
+  type: 'test'
+  ...
+# Subtest: smart click rejects missing and ambiguous results without input
+ok 181 - smart click rejects missing and ambiguous results without input
+  ---
+  duration_ms: 0.793726
+  type: 'test'
+  ...
+# Subtest: origin or document change refuses screenshot-based click before input
+ok 182 - origin or document change refuses screenshot-based click before input
+  ---
+  duration_ms: 0.460404
+  type: 'test'
+  ...
+# Subtest: press failure cannot be certified as safe to retry
+ok 183 - press failure cannot be certified as safe to retry
+  ---
+  duration_ms: 0.387514
+  type: 'test'
+  ...
+# Subtest: smart click waits without durable effect marker; three simulated minutes later executes once
+ok 184 - smart click waits without durable effect marker; three simulated minutes later executes once
+  ---
+  duration_ms: 38.724407
+  type: 'test'
+  ...
+# Subtest: smart click target disappearing before dispatch returns to waiting
+ok 185 - smart click target disappearing before dispatch returns to waiting
+  ---
+  duration_ms: 5.599351
+  type: 'test'
+  ...
+# Subtest: smart click unknown outcome never retries even with retry policy
+ok 186 - smart click unknown outcome never retries even with retry policy
+  ---
+  duration_ms: 4.231429
+  type: 'test'
+  ...
+# Subtest: conditional immediate false selects Else without waiting until timeout
+ok 187 - conditional immediate false selects Else without waiting until timeout
+  ---
+  duration_ms: 3.683653
+  type: 'test'
+  ...
+# Subtest: conditional wait selects Then on later positive probe
+ok 188 - conditional wait selects Then on later positive probe
+  ---
+  duration_ms: 5.498399
+  type: 'test'
+  ...
+# Subtest: conditional wait selects Else on configured timeout
+ok 189 - conditional wait selects Else on configured timeout
+  ---
+  duration_ms: 3.88681
+  type: 'test'
+  ...
+# Subtest: condition capture error is not absence
+ok 190 - condition capture error is not absence
+  ---
+  duration_ms: 3.841681
+  type: 'test'
+  ...
+# Subtest: smart click timeout without match never dispatches an effect
+ok 191 - smart click timeout without match never dispatches an effect
+  ---
+  duration_ms: 3.993591
+  type: 'test'
+  ...
+# Subtest: cancelled smart click probe never starts clicking
+ok 192 - cancelled smart click probe never starts clicking
+  ---
+  duration_ms: 3.791887
+  type: 'test'
+  ...
+# Subtest: immediate condition timeout is an error, not a negative match
+ok 193 - immediate condition timeout is an error, not a negative match
+  ---
+  duration_ms: 2.999371
+  type: 'test'
+  ...
+# Subtest: waiting condition survives scheduler restart and enters correct branch
+ok 194 - waiting condition survives scheduler restart and enters correct branch
+  ---
+  duration_ms: 7.007083
+  type: 'test'
+  ...
+# Subtest: integral pruning agrees with brute-force scoring on deterministic noisy patterns
+ok 195 - integral pruning agrees with brute-force scoring on deterministic noisy patterns
+  ---
+  duration_ms: 2.732169
+  type: 'test'
+  ...
+# Subtest: canonical registry has unique identifiers and 19 declarative actions
+ok 196 - canonical registry has unique identifiers and 19 declarative actions
+  ---
+  duration_ms: 5.867385
+  type: 'test'
+  ...
+# Subtest: normalizes defaults and is round-trip stable
+ok 197 - normalizes defaults and is round-trip stable
+  ---
+  duration_ms: 1.729947
+  type: 'test'
+  ...
+# Subtest: rejects unknown schema, action, extra keys, invalid options and missing inputs
+ok 198 - rejects unknown schema, action, extra keys, invalid options and missing inputs
+  ---
+  duration_ms: 1.115751
+  type: 'test'
+  ...
+# Subtest: rejects duplicates, missing entry, unsupported expressions and invalid references
+ok 199 - rejects duplicates, missing entry, unsupported expressions and invalid references
+  ---
+  duration_ms: 0.752725
+  type: 'test'
+  ...
+# Subtest: rejects prototype keys, cyclic objects, accessors, non-finite numbers and sparse arrays
+ok 200 - rejects prototype keys, cyclic objects, accessors, non-finite numbers and sparse arrays
+  ---
+  duration_ms: 0.547265
+  type: 'test'
+  ...
+# Subtest: strict arithmetic, strings, short-circuit and structural equality
+ok 201 - strict arithmetic, strings, short-circuit and structural equality
+  ---
+  duration_ms: 1.423646
+  type: 'test'
+  ...
+# Subtest: arrays, object reads and no inherited-property access
+ok 202 - arrays, object reads and no inherited-property access
+  ---
+  duration_ms: 0.654907
+  type: 'test'
+  ...
+# Subtest: type errors, division by zero, and missing variables use safe error codes
+ok 203 - type errors, division by zero, and missing variables use safe error codes
+  ---
+  duration_ms: 0.654296
+  type: 'test'
+  ...
+# Subtest: if, nested else-if and disabled action
+ok 204 - if, nested else-if and disabled action
+  ---
+  duration_ms: 0.82266
+  type: 'test'
+  ...
+# Subtest: switch picks first matching case only and executes default if no match
+ok 205 - switch picks first matching case only and executes default if no match
+  ---
+  duration_ms: 0.748168
+  type: 'test'
+  ...
+# Subtest: repeat, while, nested break and continue
+ok 206 - repeat, while, nested break and continue
+  ---
+  duration_ms: 0.868259
+  type: 'test'
+  ...
+# Subtest: zero-repeat and false while never run body; negative repeat fails
+ok 207 - zero-repeat and false while never run body; negative repeat fails
+  ---
+  duration_ms: 0.350518
+  type: 'test'
+  ...
+# Subtest: for range supports descending, ascending and exclusive bounds
+ok 208 - for range supports descending, ascending and exclusive bounds
+  ---
+  duration_ms: 0.55056
+  type: 'test'
+  ...
+# Subtest: forEach iterates a snapshot even when source variable changes
+ok 209 - forEach iterates a snapshot even when source variable changes
+  ---
+  duration_ms: 0.55109
+  type: 'test'
+  ...
+# Subtest: break/continue are rejected outside a lexical loop and cannot cross a function boundary
+ok 210 - break/continue are rejected outside a lexical loop and cannot cross a function boundary
+  ---
+  duration_ms: 0.308034
+  type: 'test'
+  ...
+# Subtest: functions take explicit parameters, return early, isolate variables and default return to null
+ok 211 - functions take explicit parameters, return early, isolate variables and default return to null
+  ---
+  duration_ms: 0.640265
+  type: 'test'
+  ...
+# Subtest: sub-workflow pins bundled version and uses its own functions and scope
+ok 212 - sub-workflow pins bundled version and uses its own functions and scope
+  ---
+  duration_ms: 1.089763
+  type: 'test'
+  ...
+# Subtest: recursive function stops at configurable depth, not stack overflow
+ok 213 - recursive function stops at configurable depth, not stack overflow
+  ---
+  duration_ms: 0.208995
+  type: 'test'
+  ...
+# Subtest: unbounded while yields between transitions and can be cancelled without blocking another interpreter
+ok 214 - unbounded while yields between transitions and can be cancelled without blocking another interpreter
+  ---
+  duration_ms: 0.225079
+  type: 'test'
+  ...
+# Subtest: transition safety limit guards against runaway logic
+ok 215 - transition safety limit guards against runaway logic
+  ---
+  duration_ms: 0.190907
+  type: 'test'
+  ...
+# Subtest: run inputs and snapshots are independent, detached and not shared with workflow source
+ok 216 - run inputs and snapshots are independent, detached and not shared with workflow source
+  ---
+  duration_ms: 11.69426
+  type: 'test'
+  ...
+# Subtest: step policy overrides workflow policy; timing metadata stays declarative in phase 3
+ok 217 - step policy overrides workflow policy; timing metadata stays declarative in phase 3
+  ---
+  duration_ms: 0.434485
+  type: 'test'
+  ...
+# Subtest: error branches are validated even though scheduling them is deferred
+ok 218 - error branches are validated even though scheduling them is deferred
+  ---
+  duration_ms: 0.2122
+  type: 'test'
+  ...
+# Subtest: stop is terminal, return bypasses remaining steps, and snapshots stay detached
+ok 219 - stop is terminal, return bypasses remaining steps, and snapshots stay detached
+  ---
+  duration_ms: 0.25233
+  type: 'test'
+  ...
+# Subtest: range near safe integer boundary terminates without an overflow increment
+ok 220 - range near safe integer boundary terminates without an overflow increment
+  ---
+  duration_ms: 0.176466
+  type: 'test'
+  ...
+# Subtest: invalid depth and unknown policy are rejected before execution
+ok 221 - invalid depth and unknown policy are rejected before execution
+  ---
+  duration_ms: 0.343798
+  type: 'test'
+  ...
+# Subtest: explicit workflow-scoped variables are shared with functions but not with sub-workflows or other runs
+ok 222 - explicit workflow-scoped variables are shared with functions but not with sub-workflows or other runs
+  ---
+  duration_ms: 0.518181
+  type: 'test'
+  ...
+# Subtest: all eight sections have unique IDs and labels
+ok 223 - all eight sections have unique IDs and labels
+  ---
+  duration_ms: 0.677962
+  type: 'test'
+  ...
+# Subtest: command palette handles case, spacing, and multiword queries
+ok 224 - command palette handles case, spacing, and multiword queries
+  ---
+  duration_ms: 0.771793
+  type: 'test'
+  ...
+# Subtest: empty search shows all sections and unknown search returns none
+ok 225 - empty search shows all sections and unknown search returns none
+  ---
+  duration_ms: 0.117127
+  type: 'test'
+  ...
+# Subtest: side panel sender remains exact and does not authorize websites or arbitrary pages
+ok 226 - side panel sender remains exact and does not authorize websites or arbitrary pages
+  ---
+  duration_ms: 0.13276
+  type: 'test'
+  ...
+# Subtest: health decoder rejects stale phase data or invented engine availability
+ok 227 - health decoder rejects stale phase data or invented engine availability
+  ---
+  duration_ms: 0.43112
+  type: 'test'
+  ...
+1..227
+# tests 227
+# suites 0
+# pass 227
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2577.255703

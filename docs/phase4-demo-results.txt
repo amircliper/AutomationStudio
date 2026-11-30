@@ -1,0 +1,6 @@
+
+> automation-studio@0.4.0 demo:scheduler
+> node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/scheduler-demo.mjs
+
+At 0 ms: [ [ 'run-1', 'waiting' ], [ 'run-2', 'completed' ] ]
+At 180000 ms: [ [ 'run-1', 'completed' ], [ 'run-2', 'completed' ] ]
