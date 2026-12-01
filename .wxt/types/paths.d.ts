@@ -6,6 +6,7 @@ declare module "wxt/browser" {
     | ""
     | "/"
     | "/background.js"
+    | "/content-scripts/chatgpt-auto-continue.js"
     | "/dashboard.html"
     | "/icons/128.png"
     | "/icons/16.png"

@@ -32,6 +32,13 @@ These are capabilities represented in the source; full integration and real-brow
 
 ## Quick Start
 
+### ChatGPT auto continue
+
+On a `chatgpt.com` conversation, the extension shows an **Auto continue** switch near the composer. Turn it on for that conversation to send `باریکلا ادامه بده` after each completed assistant reply. It waits for the response's unique DOM key, the visible Voice control, the absence of the Stop control, and an empty composer. Each response key is sent at most once in the tab session, including after a reload. Turn the switch off to pause. The switch is never shown on other websites.
+
+For a saved workflow in Studio, import `examples/chatgpt-auto-continue.json` with **Import JSON**, then **Save project**. In **Browser Tabs**, assign it to the desired ChatGPT tab and choose **Run once**; its internal loop continues until stopped. The workflow waits for the visible Voice button and an empty composer, types the message using CDP, clicks Send, and waits for the next answer to start before its next cycle. A pre-existing draft stops the run after 30 seconds rather than leaving it waiting indefinitely. Stop any previous run and clear its unsent draft before starting this revision. Keep the on-page switch off when running this workflow so the two mechanisms do not send twice.
+
+
 ### 1. Prerequisites
 
 | Requirement | Version / notes |

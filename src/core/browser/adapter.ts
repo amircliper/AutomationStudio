@@ -83,7 +83,10 @@ export class CdpBrowserAdapter implements BrowserAdapter {
      effectAttempted=true;
      try{await send('Input.dispatchKeyEvent',down);}finally{await this.transport.send(tabId,'Input.dispatchKeyEvent',{type:'keyUp',key,...(enter?{code:'Enter',windowsVirtualKeyCode:13,nativeVirtualKeyCode:13}:{})}).catch(()=>{});}
     }
-    await checkFocus();
+    // A terminal Enter may submit the form and replace or blur the editor.
+    // Its key events were dispatched; checking the old focus afterward would
+    // incorrectly turn a successful submission into OUTCOME_UNKNOWN.
+    if(!request.text.endsWith('\n')&&!request.text.endsWith('\r'))await checkFocus();
     const after=object(object((await send('Page.getFrameTree')).frameTree).frame);
     if(after.id!==frame.id||after.loaderId!==frame.loaderId||after.url!==frame.url)throw new AppError('BROWSER_UNAVAILABLE');
     return true;

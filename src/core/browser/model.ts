@@ -42,7 +42,7 @@ export function parseBrowserRequest(raw:unknown):BrowserRequest {const v=raw as 
  case 'setChecked':{fields(v,['operation','target','mode','checked']);return {operation:'setChecked',target:parseTarget(v.target),mode:oneOf(v.mode,['dom']),checked:bool(v.checked)};}
  case 'waitElement':case 'scroll':{fields(v,['operation','target']);return {operation:v.operation,target:parseTarget(v.target)};}
  case 'waitUrl':case 'navigate':{fields(v,['operation','url']);return {operation:v.operation,url:httpUrl(v.url)};}
- case 'typeFocused':{fields(v,['operation','origin','text']);const origin=httpUrl(v.origin);if(new URL(origin).origin+'/'!==origin)invalid();const value=text(v.text,1000);if(/[\u0000-\u0009\u000b-\u001f\u007f]/.test(value))invalid();return {operation:'typeFocused',origin:new URL(origin).origin,text:value};}
+ case 'typeFocused':{fields(v,['operation','origin','text']);const origin=httpUrl(v.origin);if(new URL(origin).origin+'/'!==origin)invalid();const value=text(v.text,1000,true);if(value.length===0||/[\u0000-\u0009\u000b-\u001f\u007f]/.test(value))invalid();return {operation:'typeFocused',origin:new URL(origin).origin,text:value};}
  case 'click':case 'hover':case 'type':{const op=v.operation;fields(v,op==='type'?['operation','target','text']:['operation','target'],['mode']);const target=parseTarget(v.target),mode=oneOf(v.mode===undefined?'dom':v.mode,['dom','cdp']);if(mode==='cdp'&&target.frames.length)invalid();return op==='type'?{operation:op,target,mode,text:text(v.text,10000,true)}:{operation:op,target,mode};}
  default:return invalid();}}
 export interface BrowserDispatch {runId:string;tabId:number;request:BrowserRequest;signal:AbortSignal;captureFailure?:boolean}
