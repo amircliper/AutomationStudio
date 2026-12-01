@@ -18,12 +18,10 @@ describe('ChatGPT auto continue guard', () => {
   it('imports the saved workflow through the canonical schema', () => {
     const raw = JSON.parse(readFileSync(resolve(process.cwd(), 'examples/chatgpt-auto-continue.json'), 'utf8'));
     const bundle = parseWorkflowBundle(raw);
-    expect(bundle.workflows[0]?.steps[0]?.kind).toBe('logic.while');
+    expect(bundle.workflows[0]?.steps[0]?.kind).toBe('browser.action');
     expect(bundle.workflows[0]?.onError.mode).toBe('stop');
-    const loop = bundle.workflows[0]?.steps[0];
-    expect(loop?.kind).toBe('logic.while');
-    if (loop?.kind !== 'logic.while') throw new Error('Expected loop');
-    const send = loop.input.steps.find(step => step.id === 'send-continue-message');
+    expect(bundle.workflows[0]?.steps.some(step => step.kind === 'logic.while')).toBe(false);
+    const send = bundle.workflows[0]?.steps.find(step => step.id === 'send-continue-message');
     expect(send?.kind).toBe('browser.action');
     if (send?.kind !== 'browser.action') throw new Error('Expected browser action');
     expect(send.input).toEqual({
@@ -37,7 +35,7 @@ describe('ChatGPT auto continue guard', () => {
       },
       mode: 'cdp',
     });
-    expect(loop.input.steps.find(step => step.id === 'wait-for-empty-composer')?.options.timeoutMs).toBe(30000);
+    expect(bundle.workflows[0]?.steps.find(step => step.id === 'wait-for-empty-composer')?.options.timeoutMs).toBe(30000);
   });
   it('sends only once for a completed assistant response with an empty composer', () => {
     const state = readChatState();

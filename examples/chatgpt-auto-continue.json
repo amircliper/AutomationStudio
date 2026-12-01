@@ -4,117 +4,125 @@
   "workflows": [
     {
       "id": "chatgpt-auto-continue",
-      "name": "ChatGPT - Auto continue after each reply (Send)",
+      "name": "ChatGPT Auto Continue V3 - Counted Sends",
       "revision": 3,
       "parameters": [],
       "functions": [],
-      "onError": { "mode": "stop" },
+      "onError": {
+        "mode": "stop"
+      },
       "steps": [
         {
-          "id": "repeat-until-stopped",
-          "kind": "logic.while",
-          "name": "Repeat until stopped",
+          "id": "wait-for-complete-reply",
+          "kind": "browser.action",
+          "name": "Wait until ChatGPT finishes",
           "input": {
-            "condition": { "kind": "literal", "value": true },
-            "steps": [
-              {
-                "id": "wait-for-complete-reply",
-                "kind": "browser.action",
-                "name": "Wait until ChatGPT finishes",
-                "input": {
-                  "operation": "waitElement",
-                  "target": {
-                    "origin": "https://chatgpt.com",
-                    "css": "button[data-composer-voice-start=\"true\"]",
-                    "alternatives": [],
-                    "frames": [],
-                    "shadow": []
-                  }
-                },
-                "options": { "timeoutMs": null, "checkIntervalMs": 500, "delayAfterMs": 500 }
-              },
-              {
-                "id": "wait-for-empty-composer",
-                "kind": "browser.action",
-                "name": "Wait for an empty message box",
-                "input": {
-                  "operation": "waitElement",
-                  "target": {
-                    "origin": "https://chatgpt.com",
-                    "css": "[data-composer-input-variant=\"default\"] [contenteditable=\"true\"][data-composer-markdown]:has(p[data-empty-paragraph])",
-                    "alternatives": [],
-                    "frames": [],
-                    "shadow": []
-                  }
-                },
-                "options": { "timeoutMs": 30000, "checkIntervalMs": 500, "delayAfterMs": 0 }
-              },
-              {
-                "id": "type-continue-message",
-                "kind": "browser.action",
-                "name": "Type Barikala edame bede",
-                "input": {
-                  "operation": "type",
-                  "target": {
-                    "origin": "https://chatgpt.com",
-                    "css": "[data-composer-input-variant=\"default\"] [contenteditable=\"true\"][data-composer-markdown]",
-                    "alternatives": [],
-                    "frames": [],
-                    "shadow": []
-                  },
-                  "mode": "cdp",
-                  "text": "باریکلا ادامه بده"
-                }
-              },
-              {
-                "id": "wait-for-send-button",
-                "kind": "browser.action",
-                "name": "Wait for the Send button",
-                "input": {
-                  "operation": "waitElement",
-                  "target": {
-                    "origin": "https://chatgpt.com",
-                    "css": "button[aria-label=\"Send\"]",
-                    "alternatives": [],
-                    "frames": [],
-                    "shadow": []
-                  }
-                },
-                "options": { "timeoutMs": 10000, "checkIntervalMs": 250, "delayAfterMs": 0 }
-              },
-              {
-                "id": "send-continue-message",
-                "kind": "browser.action",
-                "name": "Click Send",
-                "input": {
-                  "operation": "click",
-                  "target": {
-                    "origin": "https://chatgpt.com",
-                    "css": "button[aria-label=\"Send\"]",
-                    "alternatives": [],
-                    "frames": [],
-                    "shadow": []
-                  },
-                  "mode": "cdp"
-                }
-              },
-              {
-                "id": "wait-for-next-response-start",
-                "kind": "browser.action",
-                "name": "Wait for the next answer to start",
-                "input": {
-                  "operation": "waitElement",
-                  "target": {
-                    "origin": "https://chatgpt.com",
-                    "css": "button[aria-label=\"Stop\"], button[aria-label=\"Stop generating\"], button[aria-label=\"Pause\"], button[data-testid=\"stop-button\"]",
-                    "alternatives": [],
-                    "frames": [],
-                    "shadow": []
-                  }
-                },
-                "options": { "timeoutMs": 20000, "checkIntervalMs": 250, "delayAfterMs": 0 }
-              }
-            ]
+            "operation": "waitElement",
+            "target": {
+              "origin": "https://chatgpt.com",
+              "css": "button[data-composer-voice-start=\"true\"]",
+              "alternatives": [],
+              "frames": [],
+              "shadow": []
+            }
+          },
+          "options": {
+            "timeoutMs": null,
+            "checkIntervalMs": 500,
+            "delayAfterMs": 500
+          }
+        },
+        {
+          "id": "wait-for-empty-composer",
+          "kind": "browser.action",
+          "name": "Wait for an empty message box",
+          "input": {
+            "operation": "waitElement",
+            "target": {
+              "origin": "https://chatgpt.com",
+              "css": "[data-composer-input-variant=\"default\"] [contenteditable=\"true\"][data-composer-markdown]:has(p[data-empty-paragraph])",
+              "alternatives": [],
+              "frames": [],
+              "shadow": []
+            }
+          },
+          "options": {
+            "timeoutMs": 30000,
+            "checkIntervalMs": 500,
+            "delayAfterMs": 0
+          }
+        },
+        {
+          "id": "type-continue-message",
+          "kind": "browser.action",
+          "name": "Type Barikala edame bede",
+          "input": {
+            "operation": "type",
+            "target": {
+              "origin": "https://chatgpt.com",
+              "css": "[data-composer-input-variant=\"default\"] [contenteditable=\"true\"][data-composer-markdown]",
+              "alternatives": [],
+              "frames": [],
+              "shadow": []
+            },
+            "mode": "cdp",
+            "text": "باریکلا ادامه بده"
+          }
+        },
+        {
+          "id": "wait-for-send-button",
+          "kind": "browser.action",
+          "name": "Wait for the Send button",
+          "input": {
+            "operation": "waitElement",
+            "target": {
+              "origin": "https://chatgpt.com",
+              "css": "button[aria-label=\"Send\"]",
+              "alternatives": [],
+              "frames": [],
+              "shadow": []
+            }
+          },
+          "options": {
+            "timeoutMs": 10000,
+            "checkIntervalMs": 250,
+            "delayAfterMs": 0
+          }
+        },
+        {
+          "id": "send-continue-message",
+          "kind": "browser.action",
+          "name": "Click Send",
+          "input": {
+            "operation": "click",
+            "target": {
+              "origin": "https://chatgpt.com",
+              "css": "button[aria-label=\"Send\"]",
+              "alternatives": [],
+              "frames": [],
+              "shadow": []
+            },
+            "mode": "cdp"
+          }
+        },
+        {
+          "id": "wait-for-next-response-start",
+          "kind": "browser.action",
+          "name": "Wait for the next answer to start",
+          "input": {
+            "operation": "waitElement",
+            "target": {
+              "origin": "https://chatgpt.com",
+              "css": "button[aria-label=\"Stop\"], button[aria-label=\"Stop generating\"], button[aria-label=\"Pause\"], button[data-testid=\"stop-button\"]",
+              "alternatives": [],
+              "frames": [],
+              "shadow": []
+            }
+          },
+          "options": {
+            "timeoutMs": 20000,
+            "checkIntervalMs": 250,
+            "delayAfterMs": 0
           }
         }
       ]
