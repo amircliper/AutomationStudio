@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 1,
+  "entryWorkflowId": "chatgpt-auto-continue-v5",
+  "workflows": [
+    {
+      "id": "chatgpt-auto-continue-v5",
+      "name": "ChatGPT Auto Continue V5 - Stable Reply Wait and Limit Stop",
+      "revision": 5,
+      "parameters": [],
+      "functions": [
+        {
+          "id": "guard-conversation-limit",
+          "name": "Stop when this ChatGPT conversation is full",
+          "parameters": [],
+          "steps": [
+            {
+              "id": "read-latest-turn-for-limit",
+              "kind": "browser.action",
+              "name": "Read latest conversation turn",
+              "input": {
+                "operation": "readText",
+                "target": {
+                  "origin": "https://chatgpt.com",
+                  "css": "[data-virtualized-turn]:last-child",
+                  "alternatives": [
+                    "[data-virtualized-turn]:last-of-type"
+                  ],
+                  "frames": [],
+                  "shadow": []
+                },
+                "result": "latestTurnText"
+              },
+              "options": {
+                "timeoutMs": 10000,
+                "checkIntervalMs": 500,
+                "delayAfterMs": 0,
+                "onError": {
+                  "mode": "stop"
+                }
+              }
+            },
+            {
+              "id": "stop-if-conversation-full",
+              "kind": "logic.if",
+              "name": "Stop if the maximum-length notice is present",
+              "input": {
+                "condition": {
+                  "kind": "binary",
+                  "operator": "contains",
+                  "left": {
+                    "kind": "variable",
+                    "name": "latestTurnText"
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "value": "You've reached the maximum length for this conversation, but you can keep talking by starting a new chat."
+                  }
+                },
+                "then": [
+                  {
+                    "id": "stop-full-conversation",
+                    "kind": "logic.stop",
+                    "name": "Conversation limit reached",
+                    "input": {}
+                  }
+                ],
+                "else": []
+              }
+            }
+          ]
+        }
+      ],
+      "onError": {
+        "mode": "stop"
+      },
+      "steps": [
+        {
+          "id": "check-limit-at-start",
+          "kind": "logic.callFunction",
+          "name": "Check conversation limit before starting",
+          "input": {
+            "functionId": "guard-conversation-limit",
+            "args": {}
+          }
+        },
+        {
+          "id": "wait-for-complete-reply",
+          "kind": "browser.action",
+          "name": "Wait for completed reply or conversation limit",
+          "input": {
+            "operation": "waitElement",
+            "target": {
+              "origin": "https://chatgpt.com",
+              "css": "button[data-composer-voice-start=\"true\"]",
+              "alternatives": [
+                "aside[role=\"alert\"]"
+              ],
+              "frames": [],
+              "shadow": []
+            }
+          },
+          "options": {
+            "timeoutMs": null,
+            "checkIntervalMs": 500,
+            "delayAfterMs": 500
+          }
+        },
+        {
+          "id": "check-limit-after-reply",
+          "kind": "logic.callFunction",
+          "name": "Check conversation limit after reply",
+          "input": {
+            "functionId": "guard-conversation-limit",
+            "args": {}
+          }
+        },
+        {
+          "id": "wait-for-empty-composer",
+          "kind": "browser.action",
+          "name": "Wait for empty composer or conversation limit",
+          "input": {
+            "operation": "waitElement",
+            "target": {
+              "origin": "https://chatgpt.com",
+              "css": "[data-composer-input-variant=\"default\"] [contenteditable=\"true\"][data-composer-markdown]:has(p[data-empty-paragraph])",
+              "alternatives": [
+                "aside[role=\"alert\"]"
+              ],
+              "frames": [],
+              "shadow": []
+            }
+          },
+          "options": {
+            "timeoutMs": 30000,
+            "checkIntervalMs": 500,
+            "delayAfterMs": 0
+          }
+        },
+        {
+          "id": "check-limit-before-type",
+          "kind": "logic.callFunction",
+          "name": "Check conversation limit before typing",
+          "input": {
+            "functionId": "guard-conversation-limit",
+            "args": {}
+          }
+        },
+        {
+          "id": "type-continue-message",
+          "kind": "browser.action",
+          "name": "Type Barikala edame bede",
+          "input": {
+            "operation": "type",
+            "target": {
+              "origin": "https://chatgpt.com",
+              "css": "[data-composer-input-variant=\"default\"] [contenteditable=\"true\"][data-composer-markdown]",
+              "alternatives": [],
+              "frames": [],
+              "shadow": []
+            },
+            "mode": "cdp",
+            "text": "باریکلا ادامه بده"
+          }
+        },
+        {
+          "id": "wait-for-send-button",
+          "kind": "browser.action",
+          "name": "Wait for Send or conversation limit",
+          "input": {
+            "operation": "waitElement",
+            "target": {
+              "origin": "https://chatgpt.com",
+              "css": "button[aria-label=\"Send\"]",
+              "alternatives": [
+                "aside[role=\"alert\"]"
+              ],
+              "frames": [],
+              "shadow": []
+            }
+          },
+          "options": {
+            "timeoutMs": 10000,
+            "checkIntervalMs": 250,
+            "delayAfterMs": 0
+          }
+        },
+        {
+          "id": "check-limit-before-send",
+          "kind": "logic.callFunction",
+          "name": "Check conversation limit before sending",
+          "input": {
+            "functionId": "guard-conversation-limit",
+            "args": {}
+          }
+        },
+        {
+          "id": "send-continue-message",
+          "kind": "browser.action",
+          "name": "Click Send",
+          "input": {
+            "operation": "click",
+            "target": {
+              "origin": "https://chatgpt.com",
+              "css": "button[aria-label=\"Send\"]",
+              "alternatives": [],
+              "frames": [],
+              "shadow": []
+            },
+            "mode": "cdp"
+          },
+          "options": {
+            "timeoutMs": 10000,
+            "checkIntervalMs": 250,
+            "delayAfterMs": 1000
+          }
+        },
+        {
+          "id": "wait-for-submitted-composer-empty",
+          "kind": "browser.action",
+          "name": "Wait until ChatGPT accepts the sent message",
+          "input": {
+            "operation": "waitElement",
+            "target": {
+              "origin": "https://chatgpt.com",
+              "css": "[data-composer-input-variant=\"default\"] [contenteditable=\"true\"][data-composer-markdown]:has(p[data-empty-paragraph])",
+              "alternatives": [
+                "aside[role=\"alert\"]"
+              ],
+              "frames": [],
+              "shadow": []
+            }
+          },
+          "options": {
+            "timeoutMs": 30000,
+            "checkIntervalMs": 500,
+            "delayAfterMs": 0
+          }
+        },
+        {
+          "id": "check-limit-after-send",
+          "kind": "logic.callFunction",
+          "name": "Check conversation limit after sending",
+          "input": {
+            "functionId": "guard-conversation-limit",
+            "args": {}
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -3,7 +3,7 @@
   <h1>Automation Studio</h1>
   <p><strong>Build visual workflows. Automate browser tasks. Control independent runs.</strong></p>
   <p>A local-first browser automation workspace for Google Chrome.</p>
-  <img src="docs/readme-assets/status.svg" alt="Version 0.15.9 · QA candidate" width="550" />
+  <img src="docs/readme-assets/status.svg" alt="Version 0.15.13 · QA candidate" width="550" />
   <p>
     <a href="#quick-start">Quick Start</a> ·
     <a href="#workspace">Workspace</a> ·
@@ -14,7 +14,7 @@
 </div>
 
 > [!IMPORTANT]
-> **Version 0.15.9 — QA candidate, not production-ready.** The owner authorized one new action: typing into the field already focused on the selected tab, without an element selector. Other previously proposed scope remains frozen. Load the generated `.output/chrome-mv3` directory into Chrome; the source directory is not an extension.
+> **Version 0.15.13 — QA candidate, not production-ready.** Finished execution reports remain visible beside each tab, with successful iterations, recorded errors, elapsed time and finish reason. The V6 ChatGPT workflow stops on response errors and checks that the latest turn is a completed assistant reply before typing. Load the generated `.output/chrome-mv3` directory into Chrome; the source directory is not an extension.
 
 ## Overview
 
@@ -105,13 +105,15 @@ For browser smoke tests set `CHROMIUM_BIN` to the installed Chromium/Chrome exec
 | :--- | :--- |
 | **Overview** | Background/storage health, local activity and navigation |
 | **Workflows** | Action catalog, step editor, nested branches, inspector and project management |
-| **Browser Tabs** | Select eligible tabs, bind saved workflows and launch independent runs |
-| **Executions** | Live run status, iteration counts, waits, retry information and execution controls |
+| **Browser Tabs** | Select eligible tabs, launch independent runs and see each tab's progress |
+| **Executions** | Live progress, iteration counts, elapsed time, waits and execution controls |
 | **Schedules** | One-time and fixed-interval launches with explicit tab/revision binding |
 | **History** | Timeline, safe errors, debugger, variable snapshots and optional failure screenshots |
 | **Asset Library** | Reusable saved-project image templates and reference management |
 | **Settings** | Theme, capacity controls and Chrome shortcut configuration |
 | **Popup / Side Panel** | Tab-specific controls, recording and quick access |
+
+Run progress appears on each assigned tab and in Executions. Timed progress follows the run clock and pauses with the run; displayed elapsed and per-completion average use wall time.
 
 ### From recording to execution
 
@@ -400,5 +402,5 @@ Reports and test logs from earlier phases are retained in `docs/` as historical 
 
 <div align="center">
   <strong>Automation Studio</strong><br />
-  <sub>Local-first browser automation · v0.15.9 · QA candidate</sub>
+  <sub>Local-first browser automation · v0.15.13 · QA candidate</sub>
 </div>

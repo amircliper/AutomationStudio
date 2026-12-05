@@ -38,8 +38,8 @@ export class ExecutionScheduler {
  releaseRecordingTab(tabId:number):Promise<void>{return this.serial(async()=>{this.recordingTabs.delete(tabId);});}
  private freeze(r:RunRecord,at:number){if(r.wait){r.wait.nextAt=Math.max(0,r.wait.nextAt-at);if(r.wait.deadline!==null)r.wait.deadline=Math.max(0,r.wait.deadline-at);}if(r.runDeadline!==null)r.runDeadline=Math.max(0,r.runDeadline-at);}
  private thaw(r:RunRecord,at:number){if(r.wait){r.wait.nextAt=deadline(at,r.wait.nextAt);if(r.wait.deadline!==null)r.wait.deadline=deadline(at,r.wait.deadline);}if(r.runDeadline!==null)r.runDeadline=deadline(at,r.runDeadline);}
- private finish(r:RunRecord,status:'completed'|'stopped'|'failed'){r.status=status;if(r.debug){delete r.debug.plan;delete r.debug.bypass;delete r.debug.pausedAt;}r.wait=undefined;r.fault=undefined;r.resumeStatus=undefined;r.reason=undefined;r.runDeadline=null;r.tabNeedsBinding=false;}
- private unknown(r:RunRecord){r.error=toErrorInfo(new AppError('OUTCOME_UNKNOWN'));this.finish(r,'failed');}
+ private finish(r:RunRecord,status:'completed'|'stopped'|'failed',reason?:RunRecord['endReason'],stepId?:string|null,stepName?:string|null){r.endedAt=this.opts.now();r.endReason=reason??(status==='completed'?(r.config.mode.kind==='count'?'count-limit':'time-limit'):status==='failed'?'error':'workflow-stop');r.endStepId=stepId??r.wait?.stepId??r.fault?.stepId??r.engine.currentStep?.id??null;r.endStepName=stepName??r.engine.currentStep?.name??null;r.status=status;if(r.debug){delete r.debug.plan;delete r.debug.bypass;delete r.debug.pausedAt;}r.wait=undefined;r.fault=undefined;r.resumeStatus=undefined;r.reason=undefined;r.runDeadline=null;r.tabNeedsBinding=false;}
+ private unknown(r:RunRecord){r.error=toErrorInfo(new AppError('OUTCOME_UNKNOWN'));r.errorCount=(r.errorCount??0)+1;this.finish(r,'failed','unknown-outcome');}
  private cancelWatcher(id:string){const task=this.watcherTasks.get(id);if(task){this.watcherTasks.delete(id);task.controller.abort();}}
  private cancelProbe(id:string){const p=this.probes.get(id);if(p){this.probes.delete(id);p.controller.abort();/* retain capacity until adapter settles or bounded deadline */}}
  initialize(resumeLocalSession=false):Promise<void>{return this.serial(async()=>{if(this.initialized)return;for(const stored of await this.store.list()){
@@ -56,7 +56,7 @@ export class ExecutionScheduler {
  // runs, uncertain outcomes, or the record of an unsettled browser operation.
  pruneHistory(cutoff:number):Promise<number>{return this.serial(async()=>{this.ensure();integer(cutoff);const ids=[...this.runs.values()].filter(r=>terminal(r.status)&&r.updatedAt<cutoff&&r.error?.code!=='OUTCOME_UNKNOWN'&&!this.probes.has(r.id)&&![...this.tasks].some(t=>t.tabId!==null&&t.tabId===r.config.tabId)).map(r=>r.id);if(!ids.length)return 0;await this.store.removeTerminal(ids);for(const id of ids)this.runs.delete(id);try{this.opts.onChange?.();}catch{}return ids.length;});}
  inspect(id:string):Promise<RunRecord>{return this.serial(async()=>{this.ensure();return this.get(id);});}
- start(input:RunInput):Promise<RunSummary>{return this.serial(async()=>{this.ensure();if(this.stopPending)throw new AppError('RUN_STATE');const bundle=parseWorkflowBundle(input.workflow),args=record(copyValue(input.args)) as Record<string,Value>,config=parseRunConfig(input.config);if(config.watcher){if(config.tabId===null||!this.opts.browser)throw new AppError('INVALID_REQUEST');resolveWatcher(bundle,config.watcher);}this.lockTab(config.tabId);const now=this.opts.now(),id=this.opts.id();if(this.runs.has(id))throw new AppError('RUN_STATE');const r:RunRecord={version:1,id,bundle,args,config,status:'queued',createdAt:now,updatedAt:now,startedAt:null,runDeadline:null,iteration:1,completedIterations:0,attempt:0,engine:new WorkflowInterpreter(bundle,args).checkpoint(),...(config.watcher?{watcher:{nextAt:now}}:{})};if(input.startPaused===true){r.status='paused';r.reason='manual';r.resumeStatus='queued';}await this.commit(r);return summary(r);});}
+ start(input:RunInput):Promise<RunSummary>{return this.serial(async()=>{this.ensure();if(this.stopPending)throw new AppError('RUN_STATE');const bundle=parseWorkflowBundle(input.workflow),args=record(copyValue(input.args)) as Record<string,Value>,config=parseRunConfig(input.config);if(config.watcher){if(config.tabId===null||!this.opts.browser)throw new AppError('INVALID_REQUEST');resolveWatcher(bundle,config.watcher);}this.lockTab(config.tabId);const now=this.opts.now(),id=this.opts.id();if(this.runs.has(id))throw new AppError('RUN_STATE');const r:RunRecord={version:1,id,bundle,args,config,status:'queued',createdAt:now,updatedAt:now,startedAt:null,errorCount:0,runDeadline:null,iteration:1,completedIterations:0,attempt:0,engine:new WorkflowInterpreter(bundle,args).checkpoint(),...(config.watcher?{watcher:{nextAt:now}}:{})};if(input.startPaused===true){r.status='paused';r.reason='manual';r.resumeStatus='queued';}await this.commit(r);return summary(r);});}
  failureImage(id:string){return this.serial(async()=>{this.ensure();return this.get(id).failureImage??null;});}
  clearFailureImage(id:string){return this.serial(async()=>{this.ensure();const r=this.get(id);delete r.failureImage;await this.commit(r);});}
  detail(id:string){return this.serial(async()=>{this.ensure();const r=this.get(id);return detail(r,summary(r));});}
@@ -65,7 +65,7 @@ export class ExecutionScheduler {
  control(id:string,command:ControlCommand):Promise<RunSummary>{return this.serial(async()=>{this.ensure();const r=this.get(id),now=this.opts.now();
   if(terminal(r.status)||this.stopPending&&command!=='stop')throw new AppError('RUN_STATE');
   switch(command){
-   case 'stop':if(r.wait?.dispatched)this.unknown(r);else this.finish(r,'stopped');await this.commit(r);this.cancelProbe(id);return summary(r);
+   case 'stop':if(r.wait?.dispatched)this.unknown(r);else this.finish(r,'stopped','manual-stop');await this.commit(r);this.cancelProbe(id);return summary(r);
    case 'pause':if(r.wait?.dispatched)throw new AppError('RUN_STATE');if(!admitted(r.status)&&r.status!=='queued')throw new AppError('RUN_STATE');if(r.status!=='queued'){r.resumeStatus=r.status;this.freeze(r,now);}else r.resumeStatus??='queued';r.status='paused';r.reason='manual';await this.commit(r);this.cancelProbe(id);return summary(r);
    case 'resume':if(r.status!=='paused'&&r.status!=='interrupted'||r.tabNeedsBinding)throw new AppError('RUN_STATE');
     // Re-admission always goes through queue so paused jobs cannot exceed the configured capacity.
@@ -75,7 +75,7 @@ export class ExecutionScheduler {
   }await this.commit(r);return summary(r);
  });}
  stopAll():Promise<void>{return this.serial(async()=>{this.ensure();this.stopPending=true;try{await this.applyStop();}finally{try{this.opts.onChange?.();}catch{}}});}
- private async applyStop(){if(!this.stopPending)return;for(const id of this.runs.keys()){this.cancelProbe(id);this.cancelWatcher(id);}for(const id of this.runs.keys()){const r=this.get(id);if(terminal(r.status))continue;if(r.wait?.dispatched)this.unknown(r);else this.finish(r,'stopped');await this.commit(r);}this.stopPending=false;}
+ private async applyStop(){if(!this.stopPending)return;for(const id of this.runs.keys()){this.cancelProbe(id);this.cancelWatcher(id);}for(const id of this.runs.keys()){const r=this.get(id);if(terminal(r.status))continue;if(r.wait?.dispatched)this.unknown(r);else this.finish(r,'stopped','manual-stop');await this.commit(r);}this.stopPending=false;}
 
  rebind(id:string,tabId:number):Promise<RunSummary>{return this.serial(async()=>{this.ensure();const r=this.get(id);if(this.stopPending||(r.status!=='paused'&&r.status!=='interrupted')||!r.tabNeedsBinding)throw new AppError('RUN_STATE');integer(tabId);this.lockTab(tabId,id);r.config.tabId=tabId;r.tabNeedsBinding=false;await this.commit(r);return summary(r);});}
  tabClosed(tabId:number):Promise<void>{return this.tabInterrupted(tabId,'tab-closed');}
@@ -89,7 +89,7 @@ export class ExecutionScheduler {
   this.cancelProbe(id);this.cancelWatcher(id);await this.commit(r);
  }this.pendingInterruptions.delete(tabId);}}
  private recover(r:RunRecord,steps:import('../workflow/model.ts').Step[]){const f=r.fault;if(!f)throw new AppError('RUN_STATE');const engine=WorkflowInterpreter.restore(f.before);engine.recoverFault(f.stepId,steps,f.consumed);r.engine=engine.checkpoint();r.fault=undefined;r.error=undefined;r.attempt=0;r.wait=undefined;r.status='running';}
- private fault(r:RunRecord,f:FaultState){r.fault=f;r.error=f.error;r.wait=undefined;appendEvent(r,'fault',this.opts.now(),f.error);const p=f.policy;
+ private fault(r:RunRecord,f:FaultState){r.errorCount=(r.errorCount??0)+1;r.fault=f;r.error=f.error;r.wait=undefined;appendEvent(r,'fault',this.opts.now(),f.error);const p=f.policy;
   if(p.mode==='retry'&&f.attempt<p.maxRetries){r.status='retrying';r.wait={kind:'retry',nextAt:deadline(this.opts.now(),p.delayMs),deadline:null,stepId:f.stepId};return;}
   const mode=p.mode==='retry'?p.exhausted:p.mode;
   if(mode==='skip'||mode==='branch'){this.recover(r,p.mode==='branch'?p.steps:[]);return;}
@@ -97,13 +97,13 @@ export class ExecutionScheduler {
   this.finish(r,'failed');
  }
  private after(r:RunRecord,e:InterpreterEvent,now:number){r.attempt=0;r.error=undefined;r.fault=undefined;if(e.options?.delayAfterMs&&!e.skipped){r.status='waiting';r.wait={kind:'after-action',nextAt:deadline(now,e.options.delayAfterMs),deadline:null,stepId:e.stepId};}else{r.status='running';r.wait=undefined;}}
- private iterationDone(r:RunRecord,now:number){r.completedIterations++;const m=r.config.mode;if((m.kind==='count'&&r.completedIterations>=m.count)||(r.runDeadline!==null&&now>=r.runDeadline)){this.finish(r,'completed');return;}
+ private iterationDone(r:RunRecord,now:number){r.completedIterations++;const m=r.config.mode;if((m.kind==='count'&&r.completedIterations>=m.count)||(r.runDeadline!==null&&now>=r.runDeadline)){this.finish(r,'completed',m.kind==='count'&&r.completedIterations>=m.count?'count-limit':'time-limit');return;}
   r.iteration++;r.engine=new WorkflowInterpreter(r.bundle,r.args).checkpoint();r.attempt=0;r.status='waiting';r.wait={kind:'iteration',nextAt:deadline(now,r.config.iterationDelayMs),deadline:null};}
  private transition(r:RunRecord,now:number){const before=clone(r.engine),engine=WorkflowInterpreter.restore(before),e=engine.advance();r.engine=engine.checkpoint();if(r.debug?.plan&&e.type==='step'&&!e.skipped)r.debug.plan.advanced=true;if(r.debug?.bypass&&e.type==='step')delete r.debug.bypass;
   if(e.status==='failed'){const error=e.error??toErrorInfo(null);
-   if(!e.stepId||!e.policy||error.code==='EXECUTION_LIMIT'){r.error=error;this.finish(r,'failed');return;}
+   if(!e.stepId||!e.policy||error.code==='EXECUTION_LIMIT'){r.error=error;r.errorCount=(r.errorCount??0)+1;this.finish(r,'failed','error',e.stepId);return;}
    this.fault(r,{before,stepId:e.stepId,policy:e.policy,error,attempt:r.attempt,consumed:Math.max(1,r.engine.transitions-before.transitions)});return;}
-  if(e.status==='stopped'){this.finish(r,'stopped');return;}
+  if(e.status==='stopped'){this.finish(r,'stopped','workflow-stop',e.stepId,allSteps(r.bundle).find(s=>s.id===e.stepId)?.name);return;}
   if(e.status==='completed'){this.iterationDone(r,now);return;}
   if(e.wait&&e.options&&e.stepId&&e.policy){const w=e.wait;r.status='waiting';if(w.kind==='delay'){r.wait={kind:'delay',nextAt:deadline(now,w.durationMs),deadline:null,stepId:e.stepId,options:e.options};}else{r.wait={kind:w.kind,...(w.kind==='signal'?{key:w.key}:{request:w.request}),nextAt:now,deadline:e.options.timeoutMs===null?null:deadline(now,e.options.timeoutMs),intervalMs:e.options.checkIntervalMs,stepId:e.stepId,options:e.options,policy:e.policy,before};}return;}
   this.after(r,e,now);
@@ -124,10 +124,12 @@ export class ExecutionScheduler {
    void this.serial(async()=>{if(this.probes.get(r.id)?.token!==token){try{this.opts.onChange?.();}catch{}return;}const latest=this.get(r.id),now=this.opts.now();if(latest.status!=='waiting'||!latest.wait)return;const wait=latest.wait;
     if(error&&jpeg&&latest.config.captureFailure&&wait.stepId)latest.failureImage={jpeg,at:now,stepId:wait.stepId};
     if(effect){if(safeFailure&&error){if(wait.request?.operation==='smartClick'&&error.code==='IMAGE_NOT_FOUND'){wait.dispatched=false;wait.visionReady=false;wait.nextAt=deadline(now,wait.intervalMs??1000);}else this.waitFault(latest,error);}else if(error||!found|| (wait.deadline!==null&&now>=wait.deadline))this.unknown(latest);else {try{if(wait.request&&'result' in wait.request){if(value===undefined||!wait.stepId)throw new AppError('UNSUPPORTED_TARGET');const engine=WorkflowInterpreter.restore(latest.engine);engine.resolveBrowserValue(wait.stepId,value);latest.engine=engine.checkpoint();}this.after(latest,{type:'step',status:'running',stepId:wait.stepId,options:wait.options},now);}catch{this.unknown(latest);}}}
-    else if(latest.runDeadline!==null&&now>=latest.runDeadline){this.finish(latest,'completed');}
+    else if(latest.runDeadline!==null&&now>=latest.runDeadline){this.finish(latest,'completed','time-limit');}
     else if(error&&error.code!=='ACTION_TIMEOUT'){this.waitFault(latest,error);}
     else if(wait.deadline!==null&&now>=wait.deadline){if(!this.imageTimeout(latest,now))this.waitFault(latest,toErrorInfo(new AppError('ACTION_TIMEOUT')));}
-    else if(error){this.waitFault(latest,error);}else if(wait.request&&'result' in wait.request&&found){try{const engine=WorkflowInterpreter.restore(latest.engine);if(value===undefined||!wait.stepId)throw new AppError('UNSUPPORTED_TARGET');engine.resolveBrowserValue(wait.stepId,value);latest.engine=engine.checkpoint();this.after(latest,{type:'step',status:'running',stepId:wait.stepId,options:wait.options},now);}catch(e){this.waitFault(latest,toErrorInfo(e));}}else if(wait.request?.operation==='checkImage'&&this.imageCondition(latest,found,now)){}else if(found){if(wait.request?.operation==='smartClick'){wait.visionReady=true;wait.nextAt=now;}else if(!this.imageCondition(latest,true,now))this.after(latest,{type:'step',status:'running',stepId:wait.stepId,options:wait.options},now);}else{wait.nextAt=deadline(now,wait.intervalMs??1000);}
+    else if(error?.code==='ACTION_TIMEOUT'&&wait.request&&isReadOnly(wait.request)){// A single stalled read probe is not the step deadline. Retry after it settles; never replay effects.
+     wait.nextAt=deadline(now,wait.intervalMs??1000);
+    }else if(error){this.waitFault(latest,error);}else if(wait.request&&'result' in wait.request&&found){try{const engine=WorkflowInterpreter.restore(latest.engine);if(value===undefined||!wait.stepId)throw new AppError('UNSUPPORTED_TARGET');engine.resolveBrowserValue(wait.stepId,value);latest.engine=engine.checkpoint();this.after(latest,{type:'step',status:'running',stepId:wait.stepId,options:wait.options},now);}catch(e){this.waitFault(latest,toErrorInfo(e));}}else if(wait.request?.operation==='checkImage'&&this.imageCondition(latest,found,now)){}else if(found){if(wait.request?.operation==='smartClick'){wait.visionReady=true;wait.nextAt=now;}else if(!this.imageCondition(latest,true,now))this.after(latest,{type:'step',status:'running',stepId:wait.stepId,options:wait.options},now);}else{wait.nextAt=deadline(now,wait.intervalMs??1000);}
     await this.commit(latest);this.probes.delete(r.id);
    }).catch(()=>{ // Keep the durable dispatch marker on storage failure; never replay an effect.
     this.probes.delete(r.id);try{this.opts.onChange?.();}catch{}
@@ -146,7 +148,7 @@ export class ExecutionScheduler {
     const now=this.opts.now();latest.watcher.nextAt=deadline(now,config.intervalMs);if(error)latest.watcher.error=error;else delete latest.watcher.error;
     // Never replay or interrupt an effect in flight. Per-tab task ownership prevents new browser dispatch until this probe settles.
     if(latest.watcher.matchedAt!==undefined){if(!found&&!error)delete latest.watcher.matchedAt;await this.commit(latest);return;}
-    if(found&&!error&&!latest.wait?.dispatched){latest.watcher.matchedAt=now;if(config.action==='stop'){this.finish(latest,'stopped');}else{latest.resumeStatus=latest.status as 'running'|'waiting'|'retrying';latest.status='paused';latest.reason='watcher';this.freeze(latest,now);}await this.commit(latest);this.cancelProbe(latest.id);}else await this.commit(latest);
+    if(found&&!error&&!latest.wait?.dispatched){latest.watcher.matchedAt=now;if(config.action==='stop'){this.finish(latest,'stopped','watcher-stop');}else{latest.resumeStatus=latest.status as 'running'|'waiting'|'retrying';latest.status='paused';latest.reason='watcher';this.freeze(latest,now);}await this.commit(latest);this.cancelProbe(latest.id);}else await this.commit(latest);
    }).catch(()=>{try{this.opts.onChange?.();}catch{}});
   };
   const timer=setTimeout(()=>{task.expired=true;controller.abort();complete(false,toErrorInfo(new AppError('ACTION_TIMEOUT')),false);},this.opts.probeTimeoutMs??10_000);task={token,controller,timer,tabId,effect:false};this.tasks.add(task);this.watcherTasks.set(r.id,task);
@@ -155,7 +157,7 @@ export class ExecutionScheduler {
  tick():Promise<void>{return this.serial(async()=>{this.ensure();await this.applyStop();await this.applyInterruptions();let active=[...this.runs.values()].filter(r=>admitted(r.status)).length;const now=this.opts.now();
   for(const stored of this.runs.values()){if(stored.status!=='queued'||active>=this.maxRuns||stored.tabNeedsBinding)continue;const r=clone(stored);if(r.startedAt===null){r.startedAt=now;if(r.config.mode.kind==='duration')r.runDeadline=deadline(now,r.config.mode.durationMs);}else this.thaw(r,now);r.status=r.resumeStatus==='waiting'||r.resumeStatus==='retrying'?r.resumeStatus:'running';r.resumeStatus=undefined;await this.commit(r);active++;}
   const admittedRows=[...this.runs.values()].filter(r=>admitted(r.status));const pivot=admittedRows.findIndex(r=>r.id===this.lastProbeId)+1;
-  for(const stored of [...admittedRows.slice(pivot),...admittedRows.slice(0,pivot)]){const r=clone(stored),id=r.id;const at=this.opts.now();if(r.wait?.dispatched&&!this.probes.has(id)){this.unknown(r);await this.commit(r);continue;}if(r.runDeadline!==null&&at>=r.runDeadline){if(r.wait?.dispatched)this.unknown(r);else this.finish(r,'completed');await this.commit(r);this.cancelProbe(id);continue;}
+  for(const stored of [...admittedRows.slice(pivot),...admittedRows.slice(0,pivot)]){const r=clone(stored),id=r.id;const at=this.opts.now();if(r.wait?.dispatched&&!this.probes.has(id)){this.unknown(r);await this.commit(r);continue;}if(r.runDeadline!==null&&at>=r.runDeadline){if(r.wait?.dispatched)this.unknown(r);else this.finish(r,'completed','time-limit');await this.commit(r);this.cancelProbe(id);continue;}
    if(this.watcherReady(r,at)){r.watcher!.nextAt=deadline(at,r.config.watcher!.intervalMs);await this.commit(r);this.lastProbeId=id;this.launchWatcher(r);continue;}
    if(r.status==='waiting'||r.status==='retrying'){const outcome=this.waitTick(r,at);if(outcome==='changed'){await this.commit(r);if(r.wait?.kind!=='signal'&&r.wait?.kind!=='browser')this.cancelProbe(id);}else if(outcome==='probe'){// Durable intent must precede every effectful dispatch.
      if(r.wait?.request&&!isReadOnly(r.wait.request)&&(r.wait.request.operation!=='smartClick'||r.wait.visionReady))r.wait.dispatched=true;

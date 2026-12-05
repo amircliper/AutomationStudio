@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { describeTab, parseBatch, decodeBatch, tabOwner, controls, waitLabel, formatDuration, MAX_BATCH } from '../../src/core/control/model.ts';
+import { describeTab, parseBatch, decodeBatch, tabOwner, latestTerminalRun, runEndLabel, controls, waitLabel, formatDuration, runProgress, MAX_BATCH } from '../../src/core/control/model.ts';
 import { ExecutionScheduler } from '../../src/core/execution/scheduler.ts';
 import { FoundationService } from '../../src/orchestration/foundation/service.ts';
 import { parseRequest, parseResponse } from '../../src/shared/messaging/protocol.ts';
@@ -26,3 +26,29 @@ test('reopened browser does not reserve unrelated reused tab ID; rebind must be 
 test('monitor controls reflect waiting, paused, in-flight, binding and terminal states',async()=>{const f=await fixture();const [r]=await f.batch(input({tabIds:[1]}));assert.equal(controls(r.run).pause,true);await f.scheduler.tick();const [waiting]=await f.scheduler.list();assert.equal(waitLabel(waiting),'Delay');assert.equal(waiting.stepName,'Wait here');assert.equal(controls({...waiting,effectInFlight:true}).pause,false);await f.scheduler.control(r.run.id,'pause');const [p]=await f.scheduler.list();assert.equal(controls(p).resume,true);assert.equal(controls({...p,needsBinding:true}).rebind,true);assert.equal(controls({...p,needsBinding:true}).resume,false);await f.scheduler.control(r.run.id,'stop');assert.equal(controls((await f.scheduler.list())[0]).stop,false);});
 test('batch response refuses mismatched run IDs, duplicate tab results and injected errors',async()=>{const f=await fixture();const r=await f.batch();assert.deepEqual(decodeBatch(r),r);assert.throws(()=>decodeBatch([{...r[0],tabId:99}]));assert.throws(()=>decodeBatch([r[0],r[0]]));assert.throws(()=>decodeBatch([{tabId:1,ok:false,error:{code:'TAB_BUSY',message:'injected'}}]));});
 test('duration rendering is stable across hours and clamps negative remaining time',()=>{assert.equal(formatDuration(3661999),'01:01:01');assert.equal(formatDuration(-5),'00:00:00');assert.equal(formatDuration(100*3600000),'100:00:00');});
+test('tab progress follows completed counts and keeps duration frozen while paused',()=>{
+ const base={startedAt:1000,updatedAt:61000,completedIterations:2,status:'waiting',runDeadline:null};
+ assert.deepEqual(runProgress({...base,mode:{kind:'count',count:5}},61000),{percent:40,elapsedMs:60000,remainingMs:null,averageMs:30000});
+ const timed={...base,mode:{kind:'duration',durationMs:120000},runDeadline:121000};
+ assert.equal(runProgress(timed,61000).percent,50);
+ assert.equal(runProgress({...timed,status:'paused',runDeadline:60000},90000).percent,50);
+ assert.equal(runProgress({...timed,status:'paused',runDeadline:60000},90000).remainingMs,60000);
+ assert.equal(runProgress({...timed,status:'completed',runDeadline:null},121000).percent,100);
+ assert.equal(runProgress({...base,mode:{kind:'forever'}},61000).percent,null);
+});
+test('last finished tab report uses terminal time even after later record updates',()=>{const earlier={tabId:1,status:'completed',createdAt:1000,updatedAt:9000,endedAt:3000,startedAt:1000,errorCount:0,completedIterations:3,endReason:'count-limit',mode:{kind:'count',count:3}};const later={...earlier,status:'stopped',createdAt:4000,updatedAt:5000,endedAt:5000,endReason:'workflow-stop',endStepName:'Conversation limit reached'};assert.equal(latestTerminalRun(1,[earlier,later]),later);assert.equal(runEndLabel(later),'Workflow stop: Conversation limit reached');assert.equal(runProgress(earlier,100000).elapsedMs,2000);});
+test('duration summaries expose the scheduler deadline and pause freezes visible progress',async()=>{
+ const f=await fixture();
+ const [started]=await f.batch(input({tabIds:[1],mode:{kind:'duration',durationMs:120000}}));
+ assert.equal(started.ok,true);
+ await f.scheduler.tick();
+ let [run]=await f.scheduler.list();
+ assert.equal(run.runDeadline,121000);
+ f.advance(60000);
+ assert.equal(runProgress(run,61000).percent,50);
+ await f.scheduler.control(run.id,'pause');
+ [run]=await f.scheduler.list();
+ assert.equal(run.runDeadline,60000);
+ f.advance(30000);
+ assert.equal(runProgress(run,91000).percent,50);
+});

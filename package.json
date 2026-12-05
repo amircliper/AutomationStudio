@@ -1,6 +1,6 @@
 {
   "name": "automation-studio",
-  "version": "0.15.9",
+  "version": "0.15.13",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@10.13.0",

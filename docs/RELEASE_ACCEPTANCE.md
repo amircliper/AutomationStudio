@@ -1,6 +1,6 @@
 # Release acceptance — required before stable v1.0.0
 
-Current source: **0.15.9 QA candidate**. The owner authorized the focused key typing action as an exception to the earlier feature freeze. The full-extension manual acceptance rows remain **NOT RUN**. Do not equate a successful build or focused browser smoke test with a production release.
+Current source: **0.15.13 QA candidate**. The owner authorized focused key typing, per-tab progress, and persistent finished-run reports as exceptions to the earlier feature freeze. Read-only browser probes retry while the step deadline remains open. Visible DOM targets are resolved before ambiguity checks, and the V6 ChatGPT workflow stops on reply errors and checks for a completed assistant turn before typing. The full-extension manual acceptance rows remain **NOT RUN**. Do not equate a successful build or focused browser smoke test with a production release.
 
 ## 1. Automated build gate
 

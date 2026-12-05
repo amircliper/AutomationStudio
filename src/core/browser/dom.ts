@@ -10,9 +10,15 @@ export function domAction(target:Target,op:DomOperation,value?:string):DomResult
  try {
   for(const css of target.frames){const matches=find(doc,css);if(matches.length!==1)return {status:matches.length?'ambiguous':'missing'};const frame=matches[0];if(frame?.tagName!=='IFRAME')return {status:'unsupported'};const next=(frame as HTMLIFrameElement).contentDocument;if(!next)return {status:'unsupported'};doc=next;root=doc;}
   for(const css of target.shadow){const matches=find(root,css);if(matches.length!==1)return {status:matches.length?'ambiguous':'missing'};const shadow=matches[0]?.shadowRoot;if(!shadow)return {status:'unsupported'};root=shadow;}
-  let matches:Element[]=[];for(const css of [target.css,...target.alternatives]){matches=find(root,css).filter(e=>target.text===undefined||(e.textContent??'').trim()===target.text.trim());if(matches.length)break;}
+  const win=doc.defaultView;if(!win)return {status:'missing'};
+  function available(e:Element):boolean {
+   if(!e.isConnected||e.closest('[inert],[hidden],[aria-hidden="true"]')||e.matches(':disabled')||e.getAttribute('aria-disabled')==='true')return false;
+   const style=win!.getComputedStyle(e),rect=e.getBoundingClientRect();
+   return rect.width>0&&rect.height>0&&style.visibility==='visible'&&style.display!=='none';
+  }
+  let matches:Element[]=[];for(const css of [target.css,...target.alternatives]){matches=find(root,css).filter(e=>available(e)&&(target.text===undefined||(e.textContent??'').trim()===target.text.trim()));if(matches.length)break;}
   if(matches.length!==1)return {status:matches.length?'ambiguous':'missing'};
-  const el=matches[0]!,win=doc.defaultView;if(!win)return {status:'missing'};
+  const el=matches[0]!;
   const style=win.getComputedStyle(el),rect=el.getBoundingClientRect();
   if(!el.isConnected||!rect.width||!rect.height||style.visibility!=='visible'||style.display==='none'||el.matches(':disabled')||el.closest('[inert]')||el.getAttribute('aria-disabled')==='true')return {status:'missing'};
   if(op==='readText'||op==='readAttribute'||op==='readTable'){

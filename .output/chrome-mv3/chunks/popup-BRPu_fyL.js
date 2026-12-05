@@ -1,1 +1,0 @@
-import"./ocr-DCB2Mto2.js";import{F as e,T as t,mt as n,t as r}from"./theme-DHh0O3IL.js";import{t as i}from"./QuickAccess-YHmHEBU9.js";var a=n(),o=e(),s=document.getElementById(`root`);if(!s)throw Error(`Missing application root.`);(0,a.createRoot)(s).render((0,o.jsx)(r,{children:(0,o.jsx)(t,{children:(0,o.jsx)(i,{surface:`popup`})})}));

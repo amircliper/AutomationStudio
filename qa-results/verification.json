@@ -1,0 +1,47 @@
+{
+  "version": "0.15.13",
+  "startedAt": "2026-12-03T05:28:20.085Z",
+  "node": "v22.17.0",
+  "platform": "win32",
+  "automated": "failed",
+  "manual": "required",
+  "stableReleaseApproved": false,
+  "steps": [
+    {
+      "name": "check:core",
+      "status": "passed",
+      "detail": "check-core.log; exit=0"
+    },
+    {
+      "name": "check:source",
+      "status": "passed",
+      "detail": "check-source.log; exit=0"
+    },
+    {
+      "name": "test:core",
+      "status": "failed",
+      "detail": "test-core.log; exit=1"
+    },
+    {
+      "name": "typecheck",
+      "status": "blocked",
+      "detail": "An earlier automated gate failed"
+    },
+    {
+      "name": "test",
+      "status": "blocked",
+      "detail": "An earlier automated gate failed"
+    },
+    {
+      "name": "build",
+      "status": "blocked",
+      "detail": "An earlier automated gate failed"
+    },
+    {
+      "name": "artifact",
+      "status": "blocked",
+      "detail": "Build not verified"
+    }
+  ],
+  "finishedAt": "2026-12-03T05:29:08.904Z"
+}
